@@ -512,3 +512,196 @@
     padding: 18px;
   }
 }
+
+.book-item-price {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.book-item-price strong {
+  font: 10px 'DM Mono', monospace;
+  font-weight: 500;
+}
+
+.book-item-price small {
+  color: rgba(36, 19, 15, .62);
+  font: 8px 'DM Mono', monospace;
+}
+
+.menu-currency-note,
+.order-currency-note {
+  color: rgba(244, 235, 221, .65);
+  font: 8px/1.5 'DM Mono', monospace;
+  text-align: center;
+}
+
+.menu-currency-note {
+  width: min(100%, 900px);
+  margin: 12px auto 0;
+}
+
+.dish-detail-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 14px 0 0;
+  color: var(--gold);
+  font: 15px 'DM Mono', monospace;
+}
+
+.dish-detail-price small {
+  color: rgba(244, 235, 221, .65);
+  font-size: 10px;
+}
+
+.dish-photo-credit {
+  position: absolute;
+  z-index: 4;
+  bottom: 62px;
+  left: 34px;
+  color: rgba(244, 235, 221, .8);
+  font: 8px/1.4 'DM Mono', monospace;
+  text-decoration: none;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .8);
+}
+
+.dish-photo-credit span {
+  color: var(--gold);
+}
+
+.order-line-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.order-line-price > strong {
+  font: 12px 'DM Mono', monospace;
+}
+
+.order-line-price small,
+.order-total strong small {
+  color: rgba(36, 19, 15, .62);
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.order-total strong {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.order-currency-note {
+  margin: 10px 0 0;
+  color: rgba(36, 19, 15, .58);
+  text-align: left;
+}
+
+.photo-credit {
+  color: rgba(255, 249, 240, .9);
+  font: 8px/1.4 'DM Mono', monospace;
+  text-decoration: none;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .75);
+}
+
+.photo-credit:hover,
+.dish-photo-credit:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.hero-photo-credit {
+  position: absolute;
+  z-index: 2;
+  right: 6vw;
+  bottom: 74px;
+}
+
+.story-image {
+  position: relative;
+}
+
+.story-photo-credit {
+  position: absolute;
+  z-index: 2;
+  bottom: 12px;
+  left: 12px;
+}
+
+.card-photo-credit {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  max-width: calc(100% - 28px);
+  border-radius: 2px;
+  padding: 5px 7px;
+  background: rgba(27, 41, 38, .72);
+}
+
+.footer-currency-copy,
+.footer-currency-status {
+  color: rgba(244, 235, 221, .7);
+  font: 12px/1.55 'Playfair Display', serif;
+}
+
+.footer-currency-status {
+  font: 9px/1.5 'DM Mono', monospace;
+}
+
+.footer-newsletter > a,
+.footer-reserve-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  color: var(--cream);
+  background: transparent;
+  font: 10px 'DM Mono', monospace;
+  text-decoration: none;
+}
+
+.footer-newsletter > a:hover,
+.footer-reserve-link:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 600px) {
+  .hero-photo-credit {
+    right: 8vw;
+    bottom: 50px;
+    font-size: 7px;
+  }
+
+  .dish-photo-credit {
+    bottom: 52px;
+    left: 22px;
+    max-width: calc(100% - 44px);
+  }
+
+  .menu-currency-note {
+    max-width: 440px;
+    font-size: 7px;
+  }
+}
+
+.story-photo-credit {
+  border-radius: 2px;
+  padding: 5px 7px;
+  background: rgba(27, 41, 38, .72);
+}
+
+.light-mode .footer-currency-copy,
+.light-mode .footer-currency-status {
+  color: rgba(36, 19, 15, .66);
+}
