@@ -692,3 +692,25 @@
 .light-mode .footer-currency-status {
   color: rgba(36, 19, 15, .66);
 }
+
+.dish-detail-visual {
+  align-self: center;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #160c0a;
+}
+
+.dish-detail-visual img {
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+
+.dish-detail-visual:after {
+  background: linear-gradient(0deg, rgba(36, 19, 15, .5), transparent 38%);
+}

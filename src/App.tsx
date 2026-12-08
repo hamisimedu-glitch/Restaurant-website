@@ -27,7 +27,7 @@ type MenuItem = {
   description: string;
   price: number;
   note?: string;
-  image?: FoodPhoto;
+  image: FoodPhoto;
 };
 
 type FoodPhoto = {
@@ -76,7 +76,7 @@ type ReservationForm = {
 };
 
 const unsplashPhoto = (id: string, alt: string, credit: string, slug: string): FoodPhoto => ({
-  src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1800&q=88`,
+  src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1800&h=1350&q=88`,
   alt,
   credit,
   creditUrl: `https://unsplash.com/photos/${slug}`,
@@ -87,6 +87,7 @@ const unsplashPhoto = (id: string, alt: string, credit: string, slug: string): F
 const heroImage = 'https://images.pexels.com/photos/11439366/pexels-photo-11439366.jpeg?auto=compress&cs=tinysrgb&w=1800';
 const photos = {
   coastalFish: unsplashPhoto('photo-1676471926534-d5c9771909fa', 'A finely plated fish course with vegetables, illustrating the coastal seafood menu', 'Nima Naseri', 'a-white-plate-topped-with-fish-and-vegetables-RAUGKcReU8A'),
+  grilledFish: unsplashPhoto('photo-1792460238613-d01ce70cb95b', 'Grilled fish served beside a bowl of fresh chopped vegetables', 'Facundo Luca', 'grilled-fish-and-vegetable-salad--aFSJtctPiA'),
   africanRice: unsplashPhoto('photo-1665332195309-9d75071138f0', 'African jollof rice served with grilled fish and vegetables', "Keesha's Kitchen", 'jollof-rice-with-grilled-fish-dinner-PqG32DYCTM8'),
   steak: unsplashPhoto('photo-1663530761401-15eefb544889', 'A chef finishes a premium plated steak with sauce', 'Urban Gyllström', 'chef-pouring-sauce-over-plated-steak-MaWMfm-HCqQ'),
   pasta: unsplashPhoto('photo-1627042633145-b780d842ba45', 'A dramatic plate of spaghetti with herbs', 'Ati Nabaut', 'pasta-with-green-leaves-on-brown-ceramic-plate-Uiro__CkZMs'),
@@ -94,6 +95,29 @@ const photos = {
   vegetables: unsplashPhoto('photo-1470338950318-40320a722782', 'A refined seasonal vegetable plate with roasted carrots and chickpeas', 'Adam Jaime', 'vegetable-dish-on-white-plate-oFljzK61O1s'),
   dessert: unsplashPhoto('photo-1703849133132-98c23595b981', 'A plated fruit and ice-cream dessert with fresh berries', 'Ionela Mat', 'a-white-plate-topped-with-fruit-and-a-scoop-of-ice-cream-LU2n5UrLeFo'),
   coffee: unsplashPhoto('photo-1506372023823-741c83b836fe', 'A cup of freshly brewed coffee on a saucer', 'Dani', 'cup-of-coffee-on-saucer-ZLqxSzvVr7I'),
+  spicedPotatoes: unsplashPhoto('photo-1633959639799-6d3f66e05710', 'Golden potatoes topped with fresh parsley on a white plate', 'Markus Winkler', 'a-white-plate-topped-with-potatoes-and-parsley-9DEggBoY8CY'),
+  samosas: unsplashPhoto('photo-1601050690597-df0568f70950', 'Golden samosas served with green chilli and pomegranate', 'Kabir Cheema', 'samosas-with-green-chili-and-pomegranate-8T9AVksyt7s'),
+  mishkaki: unsplashPhoto('photo-1603360946369-dc9bb6258143', 'Grilled meat skewers served with fries, tomato, red onion and flatbread', 'Markus Winkler', 'grilled-meat-skewers-with-fries-WHtVB-RiW2I'),
+  kachumbari: unsplashPhoto('photo-1665332962395-055bc5e562bc', 'African tomato and onion salad served in bowls', "Keesha's Kitchen", 'a-couple-of-bowls-full-of-food-vI_rW7JP-0E'),
+  biryani: unsplashPhoto('photo-1589302168068-964664d93dc0', 'A plate of chicken biryani with fragrant rice and spices', 'Shreyak Singh', 'cooked-food-on-white-ceramic-plate-0j4bisyPo3M'),
+  pilau: unsplashPhoto('photo-1516714435131-44d6b64dc6a2', 'Steamed rice served with tender meat', 'Dragne Marius', 'steamed-rice-and-meat-dish-EdzsUFqHbaY'),
+  chickenCurry: unsplashPhoto('photo-1603894584373-5ac82b2ae398', 'Butter chicken curry in a wooden bowl', 'Raman', 'brown-and-green-dish-on-brown-wooden-bowl-sqcH2q7lkvo'),
+  tagliatelle: unsplashPhoto('photo-1473093226795-af9932fe5856', 'A plate of pasta with mushrooms and greens', 'Eaters Collective', 'pasta-dish-on-white-plate-ddZYOtZUnBk'),
+  salmon: unsplashPhoto('photo-1539136788836-5699e78bfc75', 'Salmon with quinoa and roasted broccoli', 'Ella Olsson', 'salmon-dinner-with-quinoa-and-broccoli-mmnKI8kMxpc'),
+  tomatoMozzarella: unsplashPhoto('photo-1610817153377-e54299ffdb1e', 'Tomato and mozzarella salad with basil', 'Cristiano Pinto', 'sliced-strawberries-on-white-ceramic-bowl-x8Sc8rsfx08'),
+  thaiGreenCurry: unsplashPhoto('photo-1707056924965-2c687206af67', 'Thai green curry with meat and vegetables', 'B R A Y D E N', 'a-blue-bowl-filled-with-meat-and-vegetables-LFbkWC3n2QQ'),
+  padThai: unsplashPhoto('photo-1637806930600-37fa8892069d', 'A plate of pad thai noodles', 'John Aledia', 'a-plate-of-food-on-a-wooden-table-_wBJ0cvKhIE'),
+  cauliflower: unsplashPhoto('photo-1584638487253-d7e4ba628f73', 'Colourful cauliflower with green sauce, edible flowers and nuts', 'Tosca Olivi', 'white-and-yellow-flower-in-tilt-shift-lens-PnWDDGNJzg0'),
+  risotto: unsplashPhoto('photo-1609770424775-39ec362f2d94', 'Mushroom risotto with green vegetables', 'Max Griss', 'cooked-rice-with-green-vegetable-on-white-round-plate-D9fAmtjC284'),
+  gardenSalad: unsplashPhoto('photo-1512621776951-a57141f2eefd', 'A bowl of fresh mixed greens and vegetables', 'Anna Pelzer', 'bowl-of-vegetable-salads-IGfIGP5ONV0'),
+  chickpeaCouscous: unsplashPhoto('photo-1582576163090-09d3b6f8a969', 'Chickpea and couscous vegan curry', 'Daniela', 'rice-with-green-leaf-vegetable-on-white-ceramic-plate-RELOvb0rrCE'),
+  chocolateMousse: unsplashPhoto('photo-1602351447937-745cb720612f', 'Layered chocolate mousse cake with ganache and sugar pearls', 'Kaouther Djouada', 'chocolate-mousse-cake-with-sugar-pearls-hcEDfkiVmMI'),
+  mangoCheesecake: unsplashPhoto('photo-1688458297155-228a3b1e5b49', 'Cheesecake topped with whipped cream and mango slices', 'RJ Trazona', 'a-cheesecake-topped-with-whipped-cream-and-mango-slices-IUiPtTKqWb0'),
+  tiramisu: unsplashPhoto('photo-1571877227200-a0d98ea607e9', 'A tiramisu cake served on a plate', 'Marianna OLE', 'white-and-brown-ceramic-cake-4El3DUkQs2g'),
+  halwa: unsplashPhoto('photo-1794125342522-c49409ed54c9', 'Carrot halwa topped with cashews and a raisin', 'Avni', 'carrot-halwa-in-white-bowl-Qmf-mOuJ7tA'),
+  chai: unsplashPhoto('photo-1567922045116-2a00fae2ed03', 'A small bowl of amber tea nestled among green leaves', 'Aniketh Kanukurthi', 'bowl-of-amber-liquid-in-foliage-Qaor6nxikUM'),
+  madafu: unsplashPhoto('photo-1588413336009-1f4219f2d5dd', 'A cracked coconut splashing fresh coconut water', 'Tijana Drndarski', 'brown-and-white-cake-with-white-candle-SJxDhVZR30I'),
+  passionFruit: unsplashPhoto('photo-1621248472004-6f966857d368', 'A glass of passion fruit drink', 'Lottie Griffiths', 'brown-and-black-liquid-in-clear-drinking-glass-xBdaEbjcUvs'),
 };
 
 const kesNumberFormatter = new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 });
@@ -128,10 +152,10 @@ const menuPages: MenuPage[] = [
     eyebrow: 'Mombasa · begin here',
     photo: photos.coastalFish,
     items: [
-      { name: 'Viazi Karai', description: 'Crisp spiced potatoes, tamarind chutney', price: 520, note: 'V' },
-      { name: 'Swahili Beef Samosa', description: 'Hand-folded pastry, coriander and lime', price: 480 },
-      { name: 'Mombasa Mishkaki', description: 'Charcoal-grilled beef, pili pili', price: 850 },
-      { name: 'Kachumbari', description: 'Tomato, red onion, coriander, fresh lime', price: 420, note: 'V' },
+      { name: 'Viazi Karai', description: 'Golden spiced potatoes, fresh parsley, pili pili', price: 520, note: 'V', image: photos.spicedPotatoes },
+      { name: 'Swahili Beef Samosa', description: 'Golden pastry, green chilli, pomegranate', price: 480, image: photos.samosas },
+      { name: 'Mombasa Mishkaki', description: 'Grilled beef skewers, fries, tomato, red onion', price: 850, image: photos.mishkaki },
+      { name: 'Kachumbari', description: 'Fresh tomato and red onion salad, coriander, lime', price: 420, note: 'V', image: photos.kachumbari },
     ],
   },
   {
@@ -139,9 +163,9 @@ const menuPages: MenuPage[] = [
     eyebrow: 'Regional favourites',
     photo: photos.africanRice,
     items: [
-      { name: 'Mombasa Chicken Biryani', description: 'Fragrant basmati, slow-cooked chicken, raita', price: 1650 },
-      { name: 'Swahili Beef Pilau', description: 'Spiced rice, tender beef, kachumbari', price: 1450 },
-      { name: 'Kuku wa Kupaka', description: 'Grilled chicken, rich coconut sauce', price: 1850, image: photos.coastalFish },
+      { name: 'Mombasa Chicken Biryani', description: 'Fragrant basmati, slow-cooked chicken, warm spices', price: 1650, image: photos.biryani },
+      { name: 'Swahili Beef Pilau', description: 'Spiced rice served with tender beef', price: 1450, image: photos.pilau },
+      { name: 'Spiced Chicken Curry', description: 'Tender chicken simmered in a rich curry sauce', price: 1850, image: photos.chickenCurry },
       { name: 'West African Jollof & Grilled Fish', description: 'Tomato-seasoned rice, grilled fish, fresh vegetables', price: 2150, image: photos.africanRice },
     ],
   },
@@ -150,10 +174,10 @@ const menuPages: MenuPage[] = [
     eyebrow: 'Classics · carefully made',
     photo: photos.pasta,
     items: [
-      { name: 'Truffle Mushroom Tagliatelle', description: 'Fresh pasta, wild mushrooms, parmesan', price: 2250, note: 'V' },
-      { name: 'Charcoal-Grilled Steak Frites', description: 'Peppercorn jus, hand-cut fries, garden herbs', price: 3450, image: photos.steak },
-      { name: 'Lemon-Herb Salmon', description: 'Pan-seared salmon, citrus butter, seasonal greens', price: 2850, image: photos.coastalFish },
-      { name: 'Burrata & Heirloom Tomato', description: 'Creamy burrata, ripe tomato, basil oil', price: 1950, note: 'V', image: photos.vegetables },
+      { name: 'Truffle Mushroom Tagliatelle', description: 'Fresh pasta, mushrooms, greens, parmesan', price: 2250, note: 'V', image: photos.tagliatelle },
+      { name: 'Charcoal-Grilled Steak', description: 'Grilled steak, pan sauce, garden herbs', price: 3450, image: photos.steak },
+      { name: 'Salmon with Quinoa & Broccoli', description: 'Salmon fillet, quinoa, roasted broccoli, herbs', price: 2850, image: photos.salmon },
+      { name: 'Tomato & Mozzarella Salad', description: 'Ripe tomato, mozzarella, fresh basil', price: 1950, note: 'V', image: photos.tomatoMozzarella },
     ],
   },
   {
@@ -161,10 +185,10 @@ const menuPages: MenuPage[] = [
     eyebrow: 'East · South · Southeast',
     photo: photos.sushi,
     items: [
-      { name: 'Salmon & Avocado Sushi', description: 'Hand-rolled salmon, ripe avocado, pickled ginger', price: 2250 },
-      { name: 'Miso-Glazed Black Cod', description: 'Sweet miso glaze, steamed rice, sesame greens', price: 3100, image: photos.coastalFish },
-      { name: 'Thai Red Curry', description: 'Coconut, seasonal vegetables, jasmine rice', price: 1950, note: 'V', image: photos.vegetables },
-      { name: 'Sesame-Ginger Noodles', description: 'Wok-tossed vegetables, sesame, fresh herbs', price: 1700, note: 'V', image: photos.pasta },
+      { name: 'Salmon & Avocado Sushi', description: 'Hand-rolled salmon, ripe avocado, pickled ginger', price: 2250, image: photos.sushi },
+      { name: 'Grilled Fish & Vegetable Salad', description: 'Grilled fish, fresh chopped vegetables, seasonal greens', price: 3100, image: photos.grilledFish },
+      { name: 'Thai Green Curry', description: 'Green curry, coconut, beef, vegetables, jasmine rice', price: 1950, image: photos.thaiGreenCurry },
+      { name: 'Pad Thai', description: 'Rice noodles, tamarind, vegetables, peanuts, lime', price: 1700, image: photos.padThai },
     ],
   },
   {
@@ -172,10 +196,10 @@ const menuPages: MenuPage[] = [
     eyebrow: 'Garden-led · full of flavour',
     photo: photos.vegetables,
     items: [
-      { name: 'Roasted Cauliflower & Tahini', description: 'Charred cauliflower, lemon tahini, fresh herbs', price: 1550, note: 'V' },
-      { name: 'Wild Mushroom Risotto', description: 'Slow-stirred arborio, parmesan, thyme', price: 1950, note: 'V', image: photos.pasta },
-      { name: 'Garden Greens & Avocado', description: 'Seasonal leaves, ripe avocado, citrus dressing', price: 1450, note: 'V' },
-      { name: 'Coconut Chickpea Curry', description: 'Chickpeas, coconut, warming spices, basmati', price: 1650, note: 'V', image: photos.africanRice },
+      { name: 'Roasted Cauliflower & Herb Sauce', description: 'Colourful cauliflower, green sauce, edible flowers, nuts', price: 1550, note: 'V', image: photos.cauliflower },
+      { name: 'Wild Mushroom Risotto', description: 'Mushroom risotto with green vegetables', price: 1950, note: 'V', image: photos.risotto },
+      { name: 'Garden Greens Salad', description: 'Fresh mixed greens, seasonal vegetables, citrus dressing', price: 1450, note: 'V', image: photos.gardenSalad },
+      { name: 'Chickpea & Couscous Curry', description: 'Chickpeas, couscous, greens, warming spices', price: 1650, note: 'V', image: photos.chickpeaCouscous },
     ],
   },
   {
@@ -183,10 +207,10 @@ const menuPages: MenuPage[] = [
     eyebrow: 'A little something sweet',
     photo: photos.dessert,
     items: [
-      { name: 'Chocolate Fondant', description: 'Warm dark chocolate, vanilla bean cream', price: 950 },
-      { name: 'Mango & Passionfruit Cheesecake', description: 'Ripe mango, bright passionfruit, biscuit crumb', price: 850 },
-      { name: 'Classic Tiramisu', description: 'Espresso-soaked sponge, mascarpone, cocoa', price: 900 },
-      { name: 'Swahili Halwa & Cashew', description: 'Cardamom, toasted cashew, a coastal finish', price: 750 },
+      { name: 'Chocolate Mousse Cake', description: 'Layered chocolate mousse, dark ganache, sugar pearls', price: 950, image: photos.chocolateMousse },
+      { name: 'Mango Cheesecake', description: 'Cheesecake, whipped cream, fresh mango', price: 850, image: photos.mangoCheesecake },
+      { name: 'Classic Tiramisu', description: 'Coffee-soaked sponge, mascarpone cream, cocoa', price: 900, image: photos.tiramisu },
+      { name: 'Carrot Halwa & Cashew', description: 'Carrot halwa topped with cashews and raisin', price: 750, image: photos.halwa },
     ],
   },
   {
@@ -194,10 +218,10 @@ const menuPages: MenuPage[] = [
     eyebrow: 'From Kenya · served your way',
     photo: photos.coffee,
     items: [
-      { name: 'Kenyan Chai', description: 'Black tea, milk, ginger and warming spice', price: 350 },
-      { name: 'Kenyan Coffee', description: 'Freshly brewed, ask for today’s roast', price: 450 },
-      { name: 'Fresh Madafu', description: 'Young coconut, served chilled', price: 500 },
-      { name: 'Passion Fruit & Lime Soda', description: 'Fresh passion fruit, lime, sparkling water', price: 480 },
+      { name: 'Kenyan Chai', description: 'Black tea steeped with ginger and warming spices', price: 350, image: photos.chai },
+      { name: 'Kenyan Coffee', description: 'Freshly brewed coffee, ask for today’s roast', price: 450, image: photos.coffee },
+      { name: 'Fresh Madafu', description: 'Young coconut water, freshly cracked and served chilled', price: 500, image: photos.madafu },
+      { name: 'Passion Fruit & Lime Soda', description: 'Passion fruit, lime, sparkling water', price: 480, image: photos.passionFruit },
     ],
   },
 ];
@@ -411,7 +435,7 @@ function App() {
   const cartTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const formatUsdEstimate = (amount: number) => usdPerKes === null ? 'USD estimate unavailable' : `≈ ${usdFormatter.format(amount * usdPerKes)}`;
   const selectedPage = selectedDish ? menuPages.find((page) => page.items.some((item) => item.name === selectedDish.name)) : null;
-  const selectedPhoto = selectedDish ? selectedDish.image ?? selectedPage?.photo : null;
+  const selectedPhoto = selectedDish?.image ?? null;
   const selectedExperience = selectedDish && selectedPage && selectedPhoto ? {
     photo: selectedPhoto,
     section: selectedPage.section,
