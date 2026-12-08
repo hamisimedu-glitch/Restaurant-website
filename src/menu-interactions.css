@@ -958,3 +958,122 @@
     text-align: left;
   }
 }
+
+.chef-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 88px);
+  min-height: 0;
+  padding: clamp(80px, 9vw, 132px) clamp(24px, 8vw, 132px);
+}
+
+.chef-image {
+  width: 100%;
+  max-width: 660px;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  justify-self: end;
+  overflow: hidden;
+  background: #20332e;
+}
+
+.chef-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  filter: none;
+}
+
+.chef-image:after {
+  background: linear-gradient(180deg, rgba(17, 26, 24, .04), transparent 44%, rgba(17, 26, 24, .56));
+}
+
+.chef-image-caption {
+  right: 20px;
+  bottom: clamp(18px, 3vw, 30px);
+  left: clamp(18px, 3vw, 30px);
+  z-index: 2;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.chef-copy {
+  width: 100%;
+  max-width: 620px;
+  justify-self: start;
+  padding: 0;
+}
+
+.chef-copy > .eyebrow {
+  margin: 0 0 24px;
+}
+
+.chef-copy h2 {
+  max-width: 650px;
+  margin: 0;
+  font-size: clamp(56px, 6vw, 88px);
+  line-height: .92;
+  letter-spacing: -.045em;
+}
+
+.chef-copy .large-copy {
+  max-width: 520px;
+  margin: 28px 0 18px;
+  font: clamp(22px, 2.1vw, 28px)/1.28 'Playfair Display', serif;
+}
+
+.chef-copy > p:not(.eyebrow):not(.large-copy) {
+  max-width: 520px;
+  margin: 0 0 26px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.chef-signature {
+  margin-top: clamp(32px, 4vw, 54px);
+}
+
+@media (max-width: 900px) {
+  .chef-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+    padding: 90px 7vw;
+  }
+
+  .chef-image,
+  .chef-copy {
+    max-width: 760px;
+    justify-self: center;
+  }
+
+  .chef-copy h2 {
+    font-size: clamp(56px, 7vw, 80px);
+  }
+}
+
+@media (max-width: 600px) {
+  .chef-section {
+    gap: 34px;
+    padding: 76px 8vw;
+  }
+
+  .chef-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .chef-copy h2 {
+    font-size: clamp(48px, 12vw, 60px);
+  }
+
+  .chef-copy .large-copy {
+    margin-top: 24px;
+    font-size: 21px;
+  }
+
+  .chef-signature {
+    margin-top: 36px;
+  }
+}

@@ -629,7 +629,7 @@ function App() {
         </section>
 
         <section className="chef-section section-cream" id="chef">
-          <div className="chef-image"><img src={photos.vegetables.src} alt={photos.vegetables.alt} /><a className="photo-credit card-photo-credit" href={photos.vegetables.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.vegetables.credit} · {photos.vegetables.license}</a><div className="chef-image-caption">Seasonal ingredients · thoughtful technique</div></div>
+          <div className="chef-image"><img src={photos.vegetables.src} alt={photos.vegetables.alt} width="1800" height="1350" loading="lazy" decoding="async" /><a className="photo-credit card-photo-credit" href={photos.vegetables.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.vegetables.credit} · {photos.vegetables.license}</a><div className="chef-image-caption">Seasonal ingredients · thoughtful technique</div></div>
           <div className="chef-copy"><p className="eyebrow dark"><span /> Inspired by the world</p><h2>Local roots,<br /><i>global table.</i></h2><p className="large-copy">Swahili warmth, thoughtful technique and a menu that travels across continents.</p><p>We celebrate Mombasa’s coastal flavours while welcoming dishes from around the world, bringing fresh ingredients and a generous spirit to every table in Nyali.</p><button className="text-button dark" onClick={() => scrollTo('menu')}>Explore the menu <ArrowUpRight size={16} /></button><div className="chef-signature">Karibu <span>Beach Road · Nyali</span></div></div>
         </section>
 
