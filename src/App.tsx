@@ -606,8 +606,22 @@ function App() {
         <section className="press-section section-cream" id="press">
           <div className="press-orbit press-orbit-one" /><div className="press-orbit press-orbit-two" />
           <div className="section-topline"><p className="eyebrow dark"><span /> Flavours without borders</p><span className="section-count press-count">03 / 06</span></div>
-          <div className="press-heading"><p className="eyebrow gold">A taste of everywhere</p><h2>Worlds on<br /><i>one table.</i></h2><p>Swahili spice, Mediterranean classics and Asian favourites meet in the heart of Nyali.</p></div>
-          <div className="press-feature"><div className="press-publication"><span className="press-mark">M</span><strong>{pressReviews[reviewIndex].publication}</strong><span>{pressReviews[reviewIndex].year}</span></div><blockquote>“{pressReviews[reviewIndex].quote}”</blockquote><div className="press-attribution"><span>{pressReviews[reviewIndex].author}</span><span>{pressReviews[reviewIndex].context}</span></div><div className="press-controls"><div>{pressReviews.map((review, index) => <button key={review.publication} className={index === reviewIndex ? 'is-active' : ''} onClick={() => setReviewIndex(index)} aria-label={`Show review ${index + 1}`} />)}</div><span><button onClick={() => setReviewIndex((index) => (index - 1 + pressReviews.length) % pressReviews.length)} aria-label="Previous review"><ArrowLeft size={16} /></button><button onClick={() => setReviewIndex((index) => (index + 1) % pressReviews.length)} aria-label="Next review"><ArrowRight size={16} /></button></span></div></div>
+          <div className="press-heading">
+            <div className="press-heading-title">
+              <p className="eyebrow gold">A taste of everywhere</p>
+              <h2>Worlds on<br /><i>one table.</i></h2>
+            </div>
+            <p className="press-heading-intro">Swahili spice, Mediterranean classics and Asian favourites meet in the heart of Nyali.</p>
+          </div>
+          <div className="press-feature">
+            <div className="press-publication"><span className="press-mark">M</span><strong>{pressReviews[reviewIndex].publication}</strong><span>{pressReviews[reviewIndex].year}</span></div>
+            <blockquote>“{pressReviews[reviewIndex].quote}”</blockquote>
+            <div className="press-attribution"><span>{pressReviews[reviewIndex].author}</span><span>{pressReviews[reviewIndex].context}</span></div>
+            <div className="press-controls">
+              <div>{pressReviews.map((review, index) => <button key={review.publication} className={index === reviewIndex ? 'is-active' : ''} onClick={() => setReviewIndex(index)} aria-label={`Show review ${index + 1}`} />)}</div>
+              <span><button onClick={() => setReviewIndex((index) => (index - 1 + pressReviews.length) % pressReviews.length)} aria-label="Previous review"><ArrowLeft size={16} /></button><button onClick={() => setReviewIndex((index) => (index + 1) % pressReviews.length)} aria-label="Next review"><ArrowRight size={16} /></button></span>
+            </div>
+          </div>
           <div className="press-notes"><div><span>01</span><p>Fresh coconut<br /><strong>Coastal staple</strong></p></div><div><span>02</span><p>Pilau masala<br /><strong>Warm spice</strong></p></div><div><span>03</span><p>Tamarind & lime<br /><strong>Sweet · sour · bright</strong></p></div></div>
         </section>
 
