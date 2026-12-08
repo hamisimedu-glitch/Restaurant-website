@@ -583,21 +583,24 @@ function App() {
 
         <section className="experience section-espresso" id="experience">
           <div className="section-topline"><p className="eyebrow light"><span /> Many places · one table</p><span className="section-count">02 / 05</span></div>
-          <div className="experience-heading"><h2>From coast<br /><i>to world.</i></h2><p>Discover Swahili coast favourites alongside African, Mediterranean, European and Asian plates, all served with a relaxed Nyali welcome.</p></div>
+          <div className="experience-heading"><h2>From coast<br /><i>to world.</i></h2><p>Swahili Coast favourites meet African, Mediterranean and Asian inspirations at one relaxed Nyali table.</p></div>
           <div className="experience-gallery">
             <article className="experience-card card-tall">
-              <img src={photos.africanRice.src} alt={photos.africanRice.alt} />
+              <img src={photos.africanRice.src} alt={photos.africanRice.alt} width="1800" height="1350" loading="lazy" decoding="async" />
               <a className="photo-credit card-photo-credit" href={photos.africanRice.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.africanRice.credit} · {photos.africanRice.license}</a>
-              <div className="card-shade" /><div className="card-label"><span>01</span><h3>African<br /><i>favourites.</i></h3><ArrowUpRight size={18} /></div>
+              <div className="card-shade" /><div className="card-label"><span>01 / AFRICA</span><h3>African<br /><i>favourites.</i></h3><ArrowUpRight size={18} /></div>
             </article>
             <article className="experience-card card-wide">
-              <img src={photos.sushi.src} alt={photos.sushi.alt} />
+              <img src={photos.sushi.src} alt={photos.sushi.alt} width="1800" height="1350" loading="lazy" decoding="async" />
               <a className="photo-credit card-photo-credit" href={photos.sushi.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.sushi.credit} · {photos.sushi.license}</a>
-              <div className="card-shade" /><div className="card-label"><span>02</span><h3>Flavours<br /><i>without borders.</i></h3><ArrowUpRight size={18} /></div>
+              <div className="card-shade" /><div className="card-label"><span>02 / ASIA</span><h3>Flavours<br /><i>without borders.</i></h3><ArrowUpRight size={18} /></div>
             </article>
-            <article className="experience-note"><Sparkles size={19} /><p>From a familiar favourite to something new, there’s room at the table for every kind of appetite.</p><span>Karibu · Welcome</span></article>
+            <aside className="experience-note">
+              <div className="experience-note-mark"><Sparkles size={18} /><span>ONE TABLE · MANY STORIES</span></div>
+              <p>From a familiar favourite to something new, there’s room at the table for every kind of appetite.</p>
+              <span className="experience-note-welcome">Karibu · Welcome</span>
+            </aside>
           </div>
-          <div className="experience-footer"><span>Move through the evening <ArrowRight size={15} /></span><span className="scroll-arrows"><ArrowLeft size={15} /><ArrowRight size={15} /></span></div>
         </section>
 
         <section className="press-section section-cream" id="press">
