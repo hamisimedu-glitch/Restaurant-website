@@ -75,71 +75,25 @@ type ReservationForm = {
   requests: string;
 };
 
+const unsplashPhoto = (id: string, alt: string, credit: string, slug: string): FoodPhoto => ({
+  src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1800&q=88`,
+  alt,
+  credit,
+  creditUrl: `https://unsplash.com/photos/${slug}`,
+  license: 'Unsplash License',
+  licenseUrl: 'https://unsplash.com/license',
+});
+
+const heroImage = 'https://images.pexels.com/photos/11439366/pexels-photo-11439366.jpeg?auto=compress&cs=tinysrgb&w=1800';
 const photos = {
-  nyaliBeach: {
-    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Nyali_Beach_from_the_Reef_Hotel_during_high_tide_in_Mombasa%2C_Kenya_8.jpg/1280px-Nyali_Beach_from_the_Reef_Hotel_during_high_tide_in_Mombasa%2C_Kenya_8.jpg',
-    alt: 'Nyali Beach and the Indian Ocean in Mombasa',
-    credit: 'Christopher T Cooper',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Nyali_Beach_from_the_Reef_Hotel_during_high_tide_in_Mombasa,_Kenya_8.jpg',
-    license: 'CC BY 3.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
-  },
-  mombasaPlate: {
-    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Pilau%2C_Samosa%2CFried_Mutton_and_Kachumbari_%28Mombasa_Island%29.JPG/960px-Pilau%2C_Samosa%2CFried_Mutton_and_Kachumbari_%28Mombasa_Island%29.JPG',
-    alt: 'Mombasa pilau served with samosa, fried mutton and kachumbari',
-    credit: 'Napendakukula',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Pilau,_Samosa,Fried_Mutton_and_Kachumbari_(Mombasa_Island).JPG',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  },
-  swahiliPilau: {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Swahili_Pilau.jpg',
-    alt: 'A plate of Swahili pilau',
-    credit: 'Joe.wanjohi',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Swahili_Pilau.jpg',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  },
-  lamuStreet: {
-    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Lamu_Street_Cuisine.jpg/960px-Lamu_Street_Cuisine.jpg',
-    alt: 'Swahili street food including viazi karai and mahamri',
-    credit: 'Ahmedshayo14',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Lamu_Street_Cuisine.jpg',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  },
-  chickenCurry: {
-    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chicken_Coconut_Curry.jpg/960px-Chicken_Coconut_Curry.jpg',
-    alt: 'Chicken cooked in coconut milk with rice',
-    credit: 'Rashmiwalia85',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Chicken_Coconut_Curry.jpg',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  },
-  fishCurry: {
-    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fish_head_curry_on_banana_leaf_%2872271733%29.jpg/960px-Fish_head_curry_on_banana_leaf_%2872271733%29.jpg',
-    alt: 'Fish head curry served on a banana leaf; representative photo from Singapore',
-    credit: 'pelican',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Fish_head_curry_on_banana_leaf_(72271733).jpg',
-    license: 'CC BY-SA 2.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
-  },
-  mbaazi: {
-    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Mbaazi_na_Mahamri.jpg/960px-Mbaazi_na_Mahamri.jpg',
-    alt: 'Mbaazi wa nazi served with mahamri',
-    credit: 'Chief kairu',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Mbaazi_na_Mahamri.jpg',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  },
-  kenyanBreakfast: {
-    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kenyan_breakfast.jpg/960px-Kenyan_breakfast.jpg',
-    alt: 'Kenyan breakfast with mahamri, groundnuts and chai',
-    credit: 'Roxanne Heston',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Kenyan_breakfast.jpg',
-    license: 'CC0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  },
+  coastalFish: unsplashPhoto('photo-1676471926534-d5c9771909fa', 'A finely plated fish course with vegetables, illustrating the coastal seafood menu', 'Nima Naseri', 'a-white-plate-topped-with-fish-and-vegetables-RAUGKcReU8A'),
+  africanRice: unsplashPhoto('photo-1665332195309-9d75071138f0', 'African jollof rice served with grilled fish and vegetables', "Keesha's Kitchen", 'jollof-rice-with-grilled-fish-dinner-PqG32DYCTM8'),
+  steak: unsplashPhoto('photo-1663530761401-15eefb544889', 'A chef finishes a premium plated steak with sauce', 'Urban Gyllström', 'chef-pouring-sauce-over-plated-steak-MaWMfm-HCqQ'),
+  pasta: unsplashPhoto('photo-1627042633145-b780d842ba45', 'A dramatic plate of spaghetti with herbs', 'Ati Nabaut', 'pasta-with-green-leaves-on-brown-ceramic-plate-Uiro__CkZMs'),
+  sushi: unsplashPhoto('photo-1579871494447-9811cf80d66c', 'Salmon sushi rolls served on a dark platter', 'Vinicius Benedit', 'salmon-sushi-rolls-on-plate--1GEAA8q3wk'),
+  vegetables: unsplashPhoto('photo-1470338950318-40320a722782', 'A refined seasonal vegetable plate with roasted carrots and chickpeas', 'Adam Jaime', 'vegetable-dish-on-white-plate-oFljzK61O1s'),
+  dessert: unsplashPhoto('photo-1703849133132-98c23595b981', 'A plated fruit and ice-cream dessert with fresh berries', 'Ionela Mat', 'a-white-plate-topped-with-fruit-and-a-scoop-of-ice-cream-LU2n5UrLeFo'),
+  coffee: unsplashPhoto('photo-1506372023823-741c83b836fe', 'A cup of freshly brewed coffee on a saucer', 'Dani', 'cup-of-coffee-on-saucer-ZLqxSzvVr7I'),
 };
 
 const kesNumberFormatter = new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 });
@@ -170,9 +124,9 @@ const navItems = [
 
 const menuPages: MenuPage[] = [
   {
-    section: 'Coastal starters',
-    eyebrow: 'Karibu · begin here',
-    photo: photos.lamuStreet,
+    section: 'Swahili Coast',
+    eyebrow: 'Mombasa · begin here',
+    photo: photos.coastalFish,
     items: [
       { name: 'Viazi Karai', description: 'Crisp spiced potatoes, tamarind chutney', price: 520, note: 'V' },
       { name: 'Swahili Beef Samosa', description: 'Hand-folded pastry, coriander and lime', price: 480 },
@@ -181,94 +135,94 @@ const menuPages: MenuPage[] = [
     ],
   },
   {
-    section: 'From the kitchen',
-    eyebrow: 'The Swahili table',
-    photo: photos.mombasaPlate,
+    section: 'Africa & Indian Ocean',
+    eyebrow: 'Regional favourites',
+    photo: photos.africanRice,
     items: [
       { name: 'Mombasa Chicken Biryani', description: 'Fragrant basmati, slow-cooked chicken, raita', price: 1650 },
       { name: 'Swahili Beef Pilau', description: 'Spiced rice, tender beef, kachumbari', price: 1450 },
-      { name: 'Kuku wa Kupaka', description: 'Grilled chicken, rich coconut sauce', price: 1850, image: photos.chickenCurry },
-      { name: 'Goat Pilau', description: 'Coastal spice blend, tender goat, lime', price: 1750 },
+      { name: 'Kuku wa Kupaka', description: 'Grilled chicken, rich coconut sauce', price: 1850, image: photos.coastalFish },
+      { name: 'West African Jollof & Grilled Fish', description: 'Tomato-seasoned rice, grilled fish, fresh vegetables', price: 2150, image: photos.africanRice },
     ],
   },
   {
-    section: 'Indian Ocean catch',
-    eyebrow: 'Market-led · seasonal',
-    photo: photos.fishCurry,
+    section: 'Mediterranean & European',
+    eyebrow: 'Classics · carefully made',
+    photo: photos.pasta,
     items: [
-      { name: 'Samaki wa Nazi', description: 'Fish in coconut, tomato and tamarind sauce', price: 2250 },
-      { name: 'Grilled Whole Snapper', description: 'Pili pili, lime, coconut rice', price: 2850 },
-      { name: 'Prawn Coconut Curry', description: 'Fresh prawns, coconut milk, pilau rice', price: 2650 },
-      { name: 'Seafood Platter', description: 'A selection for two, subject to the daily catch', price: 6800, note: 'For two' },
+      { name: 'Truffle Mushroom Tagliatelle', description: 'Fresh pasta, wild mushrooms, parmesan', price: 2250, note: 'V' },
+      { name: 'Charcoal-Grilled Steak Frites', description: 'Peppercorn jus, hand-cut fries, garden herbs', price: 3450, image: photos.steak },
+      { name: 'Lemon-Herb Salmon', description: 'Pan-seared salmon, citrus butter, seasonal greens', price: 2850, image: photos.coastalFish },
+      { name: 'Burrata & Heirloom Tomato', description: 'Creamy burrata, ripe tomato, basil oil', price: 1950, note: 'V', image: photos.vegetables },
     ],
   },
   {
-    section: 'Plant & coconut',
-    eyebrow: 'Garden · coast · table',
-    photo: photos.mbaazi,
+    section: 'Asian table',
+    eyebrow: 'East · South · Southeast',
+    photo: photos.sushi,
     items: [
-      { name: 'Mbaazi wa Nazi & Mahamri', description: 'Pigeon peas simmered in coconut milk', price: 650, note: 'V' },
-      { name: 'Viazi vya Nazi', description: 'Potatoes in a gently spiced coconut sauce', price: 900, note: 'V' },
-      { name: 'Maharagwe ya Nazi', description: 'Beans, coconut, tomato and fresh herbs', price: 950, note: 'V' },
-      { name: 'Coastal Vegetable Curry', description: 'Seasonal vegetables, coconut, pilau rice', price: 1100, note: 'V' },
+      { name: 'Salmon & Avocado Sushi', description: 'Hand-rolled salmon, ripe avocado, pickled ginger', price: 2250 },
+      { name: 'Miso-Glazed Black Cod', description: 'Sweet miso glaze, steamed rice, sesame greens', price: 3100, image: photos.coastalFish },
+      { name: 'Thai Red Curry', description: 'Coconut, seasonal vegetables, jasmine rice', price: 1950, note: 'V', image: photos.vegetables },
+      { name: 'Sesame-Ginger Noodles', description: 'Wok-tossed vegetables, sesame, fresh herbs', price: 1700, note: 'V', image: photos.pasta },
+    ],
+  },
+  {
+    section: 'Plant-forward',
+    eyebrow: 'Garden-led · full of flavour',
+    photo: photos.vegetables,
+    items: [
+      { name: 'Roasted Cauliflower & Tahini', description: 'Charred cauliflower, lemon tahini, fresh herbs', price: 1550, note: 'V' },
+      { name: 'Wild Mushroom Risotto', description: 'Slow-stirred arborio, parmesan, thyme', price: 1950, note: 'V', image: photos.pasta },
+      { name: 'Garden Greens & Avocado', description: 'Seasonal leaves, ripe avocado, citrus dressing', price: 1450, note: 'V' },
+      { name: 'Coconut Chickpea Curry', description: 'Chickpeas, coconut, warming spices, basmati', price: 1650, note: 'V', image: photos.africanRice },
     ],
   },
   {
     section: 'Sweet endings',
     eyebrow: 'A little something sweet',
-    photo: photos.kenyanBreakfast,
+    photo: photos.dessert,
     items: [
-      { name: 'Mahamri & Kaimati', description: 'Swahili doughnuts, cardamom syrup', price: 650 },
-      { name: 'Swahili Halwa', description: 'Cardamom, saffron and toasted cashew', price: 550 },
-      { name: 'Mango & Tamarind Sorbet', description: 'Ripe mango, bright tamarind', price: 480, note: 'V' },
-      { name: 'Coconut Cardamom Pudding', description: 'Coconut cream, seasonal tropical fruit', price: 620, note: 'V' },
+      { name: 'Chocolate Fondant', description: 'Warm dark chocolate, vanilla bean cream', price: 950 },
+      { name: 'Mango & Passionfruit Cheesecake', description: 'Ripe mango, bright passionfruit, biscuit crumb', price: 850 },
+      { name: 'Classic Tiramisu', description: 'Espresso-soaked sponge, mascarpone, cocoa', price: 900 },
+      { name: 'Swahili Halwa & Cashew', description: 'Cardamom, toasted cashew, a coastal finish', price: 750 },
     ],
   },
   {
-    section: 'Tea, coffee & juice',
-    eyebrow: 'From Kenya and the coast',
-    photo: photos.kenyanBreakfast,
+    section: 'Coffee, tea & coolers',
+    eyebrow: 'From Kenya · served your way',
+    photo: photos.coffee,
     items: [
       { name: 'Kenyan Chai', description: 'Black tea, milk, ginger and warming spice', price: 350 },
       { name: 'Kenyan Coffee', description: 'Freshly brewed, ask for today’s roast', price: 450 },
       { name: 'Fresh Madafu', description: 'Young coconut, served chilled', price: 500 },
-      { name: 'Fresh Passion Juice', description: 'Pressed passion fruit, served chilled', price: 500 },
-    ],
-  },
-  {
-    section: 'Coastal coolers',
-    eyebrow: 'Made without alcohol',
-    photo: photos.kenyanBreakfast,
-    items: [
-      { name: 'Dawa Cooler', description: 'Honey, lime, ginger and crushed ice', price: 520, note: '0.0%' },
-      { name: 'Tamarind Lime Soda', description: 'House tamarind, lime, sparkling water', price: 480, note: '0.0%' },
-      { name: 'Hibiscus & Ginger', description: 'Chilled hibiscus tea, fresh ginger', price: 480, note: '0.0%' },
-      { name: 'Passion Fruit Spritz', description: 'Passion fruit, lime, sparkling water', price: 520, note: '0.0%' },
+      { name: 'Passion Fruit & Lime Soda', description: 'Fresh passion fruit, lime, sparkling water', price: 480 },
     ],
   },
 ];
 
 const pressReviews: PressReview[] = [
   {
-    publication: 'The Indian Ocean',
+    publication: 'Swahili Coast',
     year: '01',
-    quote: 'Coconut, citrus and the day’s catch bring the coast to the table.',
-    author: 'A taste of place',
+    quote: 'Coconut, citrus and the day’s catch bring a taste of the coast to an international table.',
+    author: 'Local roots',
     context: 'Nyali · Mombasa',
   },
   {
-    publication: 'Coastal spice',
+    publication: 'Across continents',
     year: '02',
-    quote: 'Pilau masala, fresh herbs and tamarind make each plate warm, bright and unmistakably Swahili.',
-    author: 'From the kitchen',
-    context: 'Kenyan coast · seasonal',
+    quote: 'Mediterranean classics and Asian favourites sit comfortably alongside Swahili dishes.',
+    author: 'A global menu',
+    context: 'Europe · Asia · Africa',
   },
   {
     publication: 'The welcome',
     year: '03',
-    quote: 'A shared plate, a cool madafu and time enough to enjoy both.',
+    quote: 'Come for a familiar favourite, stay to discover something new.',
     author: 'Karibu',
-    context: 'A table in Nyali',
+    context: 'Beach Road · Nyali',
   },
 ];
 
@@ -461,7 +415,7 @@ function App() {
   const selectedExperience = selectedDish && selectedPage && selectedPhoto ? {
     photo: selectedPhoto,
     section: selectedPage.section,
-    story: `A taste of the Kenyan coast, served in Nyali. The kitchen builds this plate around ${selectedDish.description.toLowerCase()} and prepares it fresh to order.`,
+    story: `Part of our international menu in Nyali. The kitchen builds this plate around ${selectedDish.description.toLowerCase()} and prepares it fresh to order.`,
     technique: 'Prepared fresh to order',
     pairing: 'Ask your host about today’s seasonal selection',
   } : null;
@@ -553,15 +507,15 @@ function App() {
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-image" style={{ backgroundImage: `url(${photos.nyaliBeach.src})` }} />
+          <div className="hero-image" style={{ backgroundImage: `url(${heroImage})` }} />
           <div className="hero-overlay" />
           <div className="hero-grain" />
           <div className="hero-copy">
             <p className="eyebrow light"><span /> Nyali · Mombasa · Kenya</p>
-            <h1>Swahili coast<br /><i>at the table.</i></h1>
-            <p className="hero-intro">A warm Mombasa welcome, coastal flavours and an unhurried table on Beach Road in Nyali.</p>
+            <h1>A world of flavour<br /><i>at the table.</i></h1>
+            <p className="hero-intro">International cooking, a warm Mombasa welcome and an unhurried table on Beach Road in Nyali.</p>
             <div className="hero-actions">
-              <button className="button button-gold" onClick={() => scrollTo('experience')}>Taste the coast <ArrowDown size={16} /></button>
+              <button className="button button-gold" onClick={() => scrollTo('experience')}>Discover the menu <ArrowDown size={16} /></button>
               <button className="text-button light" onClick={() => scrollTo('menu')}>Explore the menu <ArrowUpRight size={16} /></button>
             </div>
           </div>
@@ -580,55 +534,52 @@ function App() {
             <span className="ingredient ingredient-three">✦</span>
           </div>
           <div className="hero-meta"><span>Beach Road · Nyali</span><ArrowDown size={14} /></div>
-          <a className="photo-credit hero-photo-credit" href={photos.nyaliBeach.creditUrl} target="_blank" rel="noreferrer">
-            Photo: {photos.nyaliBeach.credit} · <span>{photos.nyaliBeach.license}</span>
-          </a>
           <div className="hero-index">01 <span>/</span> 05</div>
         </section>
 
         <section className="story section-cream" id="story">
           <div className="story-stamp">The<br />pour<br /><span>01</span></div>
           <div className="story-heading">
-            <p className="eyebrow dark"><span /> The Swahili coast, in Nyali</p>
-            <h2>Rooted in place,<br />made for <i>sharing.</i></h2>
+            <p className="eyebrow dark"><span /> Mombasa meets the world</p>
+            <h2>Rooted in place,<br />open to <i>the world.</i></h2>
           </div>
           <div className="story-image image-reveal">
-            <img src={photos.mombasaPlate.src} alt={photos.mombasaPlate.alt} />
-            <a className="photo-credit story-photo-credit" href={photos.mombasaPlate.creditUrl} target="_blank" rel="noreferrer">
-              Photo: {photos.mombasaPlate.credit} · {photos.mombasaPlate.license}
+            <img src={photos.coastalFish.src} alt={photos.coastalFish.alt} />
+            <a className="photo-credit story-photo-credit" href={photos.coastalFish.creditUrl} target="_blank" rel="noreferrer">
+              Photo: {photos.coastalFish.credit} · {photos.coastalFish.license}
             </a>
           </div>
           <div className="story-copy">
-            <p className="large-copy">Mombasa’s table is generous: fragrant pilau, fresh-caught seafood, coconut-rich sauces and plates made to pass around.</p>
-            <p>Maison Solène brings the flavours of the Kenyan coast to Beach Road, Nyali. We celebrate Swahili food traditions with local produce, warm hospitality and time to enjoy the moment.</p>
-            <button className="text-button dark" onClick={() => scrollTo('chef')}>Our coastal approach <ArrowUpRight size={16} /></button>
+            <p className="large-copy">Nyali brings the world to the Indian Ocean. Local coastal ingredients meet inspiration from kitchens across Africa, Europe and Asia.</p>
+            <p>At Maison Solène, Swahili favourites share the table with global classics, prepared with seasonal produce, thoughtful technique and relaxed Mombasa hospitality.</p>
+            <button className="text-button dark" onClick={() => scrollTo('chef')}>Our approach <ArrowUpRight size={16} /></button>
           </div>
           <div className="story-aside"><span>01</span><div /> <span>05</span></div>
         </section>
 
         <section className="experience section-espresso" id="experience">
-          <div className="section-topline"><p className="eyebrow light"><span /> A taste of the Kenyan coast</p><span className="section-count">02 / 05</span></div>
-          <div className="experience-heading"><h2>Coastal<br /><i>traditions.</i></h2><p>Fresh ingredients, familiar Swahili flavours and a relaxed Nyali welcome, made for sharing at your own pace.</p></div>
+          <div className="section-topline"><p className="eyebrow light"><span /> Many places · one table</p><span className="section-count">02 / 05</span></div>
+          <div className="experience-heading"><h2>From coast<br /><i>to world.</i></h2><p>Discover Swahili coast favourites alongside African, Mediterranean, European and Asian plates, all served with a relaxed Nyali welcome.</p></div>
           <div className="experience-gallery">
             <article className="experience-card card-tall">
-              <img src={photos.lamuStreet.src} alt={photos.lamuStreet.alt} />
-              <a className="photo-credit card-photo-credit" href={photos.lamuStreet.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.lamuStreet.credit} · {photos.lamuStreet.license}</a>
-              <div className="card-shade" /><div className="card-label"><span>01</span><h3>Street-food<br /><i>favourites.</i></h3><ArrowUpRight size={18} /></div>
+              <img src={photos.africanRice.src} alt={photos.africanRice.alt} />
+              <a className="photo-credit card-photo-credit" href={photos.africanRice.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.africanRice.credit} · {photos.africanRice.license}</a>
+              <div className="card-shade" /><div className="card-label"><span>01</span><h3>African<br /><i>favourites.</i></h3><ArrowUpRight size={18} /></div>
             </article>
             <article className="experience-card card-wide">
-              <img src={photos.swahiliPilau.src} alt={photos.swahiliPilau.alt} />
-              <a className="photo-credit card-photo-credit" href={photos.swahiliPilau.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.swahiliPilau.credit} · {photos.swahiliPilau.license}</a>
-              <div className="card-shade" /><div className="card-label"><span>02</span><h3>Spice<br /><i>and sharing.</i></h3><ArrowUpRight size={18} /></div>
+              <img src={photos.sushi.src} alt={photos.sushi.alt} />
+              <a className="photo-credit card-photo-credit" href={photos.sushi.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.sushi.credit} · {photos.sushi.license}</a>
+              <div className="card-shade" /><div className="card-label"><span>02</span><h3>Flavours<br /><i>without borders.</i></h3><ArrowUpRight size={18} /></div>
             </article>
-            <article className="experience-note"><Sparkles size={19} /><p>“Karibu” means welcome. Come as you are and make time for one more plate.</p><span>Karibu · Welcome</span></article>
+            <article className="experience-note"><Sparkles size={19} /><p>From a familiar favourite to something new, there’s room at the table for every kind of appetite.</p><span>Karibu · Welcome</span></article>
           </div>
           <div className="experience-footer"><span>Move through the evening <ArrowRight size={15} /></span><span className="scroll-arrows"><ArrowLeft size={15} /><ArrowRight size={15} /></span></div>
         </section>
 
         <section className="press-section section-cream" id="press">
           <div className="press-orbit press-orbit-one" /><div className="press-orbit press-orbit-two" />
-          <div className="section-topline"><p className="eyebrow dark"><span /> Flavours of the coast</p><span className="section-count press-count">03 / 06</span></div>
-          <div className="press-heading"><p className="eyebrow gold">A taste of place</p><h2>Coast, at<br /><i>the table.</i></h2><p>Coconut, citrus, pilau masala and the day’s catch: ingredients that tell the story of Mombasa.</p></div>
+          <div className="section-topline"><p className="eyebrow dark"><span /> Flavours without borders</p><span className="section-count press-count">03 / 06</span></div>
+          <div className="press-heading"><p className="eyebrow gold">A taste of everywhere</p><h2>Worlds on<br /><i>one table.</i></h2><p>Swahili spice, Mediterranean classics and Asian favourites meet in the heart of Nyali.</p></div>
           <div className="press-feature"><div className="press-publication"><span className="press-mark">M</span><strong>{pressReviews[reviewIndex].publication}</strong><span>{pressReviews[reviewIndex].year}</span></div><blockquote>“{pressReviews[reviewIndex].quote}”</blockquote><div className="press-attribution"><span>{pressReviews[reviewIndex].author}</span><span>{pressReviews[reviewIndex].context}</span></div><div className="press-controls"><div>{pressReviews.map((review, index) => <button key={review.publication} className={index === reviewIndex ? 'is-active' : ''} onClick={() => setReviewIndex(index)} aria-label={`Show review ${index + 1}`} />)}</div><span><button onClick={() => setReviewIndex((index) => (index - 1 + pressReviews.length) % pressReviews.length)} aria-label="Previous review"><ArrowLeft size={16} /></button><button onClick={() => setReviewIndex((index) => (index + 1) % pressReviews.length)} aria-label="Next review"><ArrowRight size={16} /></button></span></div></div>
           <div className="press-notes"><div><span>01</span><p>Fresh coconut<br /><strong>Coastal staple</strong></p></div><div><span>02</span><p>Pilau masala<br /><strong>Warm spice</strong></p></div><div><span>03</span><p>Tamarind & lime<br /><strong>Sweet · sour · bright</strong></p></div></div>
         </section>
@@ -636,7 +587,7 @@ function App() {
         <section className="menu-section section-burgundy" id="menu">
           <div className="menu-spark" aria-hidden="true">✦</div>
           <div className="section-topline"><p className="eyebrow light"><span /> Suggested Nyali pricing · KSh</p><span className="section-count">04 / 06</span></div>
-          <div className="menu-intro"><div><p className="eyebrow gold">The Maison menu</p><h2>Turn the<br /><i>page.</i></h2></div><div className="menu-intro-copy"><p>Explore Swahili coast favourites and seasonal dishes. Prices are suggested estimates in Kenyan shillings; USD equivalents are approximate.</p><button className="button button-outline" onClick={() => { setMenuPage(0); setMenuOpen(true); }}>Open the menu <ArrowUpRight size={16} /></button></div></div>
+          <div className="menu-intro"><div><p className="eyebrow gold">The Maison menu</p><h2>Turn the<br /><i>page.</i></h2></div><div className="menu-intro-copy"><p>Explore Swahili Coast classics, African and Indian Ocean plates, Mediterranean and European favourites, Asian dishes, plant-forward options and more. Prices are suggested estimates in Kenyan shillings; USD equivalents are approximate. Food photography is representative; actual plating may vary.</p><button className="button button-outline" onClick={() => { setMenuPage(0); setMenuOpen(true); }}>Open the menu <ArrowUpRight size={16} /></button></div></div>
           <div className="menu-preview" onClick={() => { setMenuPage(0); setMenuOpen(true); }} role="button" tabIndex={0} aria-label="Open the Maison Solène menu" onKeyDown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
@@ -644,27 +595,27 @@ function App() {
               setMenuOpen(true);
             }
           }}>
-            <div className="preview-cover"><span className="preview-crest">✦</span><span className="preview-name">Maison<br /><i>Solène</i></span><span className="preview-rule" /><span className="preview-detail">Taste the Swahili coast</span></div>
-            <div className="preview-page"><p>From the coast</p><strong>Coast · Spice · Sea</strong><span>Turn to explore <ArrowRight size={14} /></span></div>
+            <div className="preview-cover"><span className="preview-crest">✦</span><span className="preview-name">Maison<br /><i>Solène</i></span><span className="preview-rule" /><span className="preview-detail">A world at your table</span></div>
+            <div className="preview-page"><p>From Nyali</p><strong>Coast · Culture · Cuisine</strong><span>Turn to explore <ArrowRight size={14} /></span></div>
             <div className="preview-cover-back"><span>MS</span></div>
           </div>
         </section>
 
         <section className="chef-section section-cream" id="chef">
-          <div className="chef-image"><img src={photos.mbaazi.src} alt={photos.mbaazi.alt} /><a className="photo-credit card-photo-credit" href={photos.mbaazi.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.mbaazi.credit} · {photos.mbaazi.license}</a><div className="chef-image-caption">Swahili coast · Mombasa</div></div>
-          <div className="chef-copy"><p className="eyebrow dark"><span /> From the Kenyan coast</p><h2>Rooted in<br /><i>tradition.</i></h2><p className="large-copy">Coconut, spice, fresh seafood and the generous spirit of the Swahili table.</p><p>Our menu draws on the flavours of Mombasa and the wider coast, with local ingredients and familiar dishes prepared for an easy, shared meal in Nyali.</p><button className="text-button dark" onClick={() => scrollTo('menu')}>Explore the menu <ArrowUpRight size={16} /></button><div className="chef-signature">Karibu <span>Beach Road · Nyali</span></div></div>
+          <div className="chef-image"><img src={photos.vegetables.src} alt={photos.vegetables.alt} /><a className="photo-credit card-photo-credit" href={photos.vegetables.creditUrl} target="_blank" rel="noreferrer">Photo: {photos.vegetables.credit} · {photos.vegetables.license}</a><div className="chef-image-caption">Seasonal ingredients · thoughtful technique</div></div>
+          <div className="chef-copy"><p className="eyebrow dark"><span /> Inspired by the world</p><h2>Local roots,<br /><i>global table.</i></h2><p className="large-copy">Swahili warmth, thoughtful technique and a menu that travels across continents.</p><p>We celebrate Mombasa’s coastal flavours while welcoming dishes from around the world, bringing fresh ingredients and a generous spirit to every table in Nyali.</p><button className="text-button dark" onClick={() => scrollTo('menu')}>Explore the menu <ArrowUpRight size={16} /></button><div className="chef-signature">Karibu <span>Beach Road · Nyali</span></div></div>
         </section>
 
         <section className="reservation-section" id="reservations">
-          <div className="reservation-background" style={{ backgroundImage: `url(${photos.nyaliBeach.src})` }} /><div className="reservation-overlay" />
-          <div className="reservation-content"><p className="eyebrow light"><span /> Beach Road · Nyali</p><h2>Make time<br /><i>for the coast.</i></h2><p>Join us in Mombasa for coastal flavours, a relaxed welcome and a table worth sharing.</p><button className="button button-gold" onClick={openReservation}>Request a table <CalendarDays size={16} /></button><span className="reservation-note">Send a request and we’ll confirm availability</span></div>
+          <div className="reservation-background" style={{ backgroundImage: `url(${heroImage})` }} /><div className="reservation-overlay" />
+          <div className="reservation-content"><p className="eyebrow light"><span /> Beach Road · Nyali</p><h2>Make time<br /><i>for dinner.</i></h2><p>Join us in Mombasa for coastal favourites, international flavours and a relaxed welcome.</p><button className="button button-gold" onClick={openReservation}>Request a table <CalendarDays size={16} /></button><span className="reservation-note">Send a request and we’ll confirm availability</span></div>
           <div className="reservation-side"><span>06</span><div /><span>06</span></div>
         </section>
       </main>
 
       <footer className="site-footer" id="contact">
         <div className="footer-top">
-          <div className="footer-brand"><div className="footer-mark">MS</div><h2>Maison <i>Solène</i></h2><p>Swahili coast dining.<br />Beach Road, Nyali, Mombasa.</p></div>
+          <div className="footer-brand"><div className="footer-mark">MS</div><h2>Maison <i>Solène</i></h2><p>International dining.<br />Beach Road, Nyali, Mombasa.</p></div>
           <div className="footer-address"><p className="footer-label">Find us</p><p>Beach Road<br />Nyali, Mombasa<br /><span>Kenya</span></p><a href="https://www.google.com/maps/search/?api=1&query=Beach+Road+Nyali+Mombasa+Kenya" target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={14} /></a></div>
           <div className="footer-hours"><p className="footer-label">Plan your visit</p><p>Request a table<br /><span>We’ll confirm availability</span></p><button className="footer-reserve-link" type="button" onClick={openReservation}>Make a reservation <ArrowRight size={16} /></button></div>
           <div className="footer-newsletter"><p className="footer-label">Price guide</p><p className="footer-currency-copy">Menu prices are suggested estimates in Kenyan shillings. USD equivalents are approximate.</p><p className="footer-currency-status" aria-live="polite">{currencyNote}</p><a href="https://www.exchangerate-api.com/docs/free" target="_blank" rel="noreferrer">Rate source: ExchangeRate-API <ArrowUpRight size={14} /></a></div>
@@ -692,7 +643,7 @@ function App() {
               <span className="book-number">{String(menuPage + 1).padStart(2, '0')}</span>
             </article>
             <article className="book-page book-right" onClick={(event) => handleBookPageClick(event, 'next')}>
-              <p className="book-eyebrow">From the coast</p>
+              <p className="book-eyebrow">Flavours across borders</p>
               <div className="book-illustration"><div className="illustration-ring" /><div className="illustration-cup"><span /></div><div className="illustration-steam" /></div>
               <h3>{nextPage.section}</h3>
               <span className="book-page-rule" />
@@ -725,7 +676,7 @@ function App() {
           <button className="modal-close" onClick={() => setSelectedDish(null)} aria-label="Close dish details"><X size={20} /></button>
           <div className="dish-detail-card">
             <div className="dish-detail-visual"><img src={selectedExperience.photo.src} alt={selectedExperience.photo.alt} /><div className="dish-detail-glow" /><div className="dish-detail-ring ring-one" /><div className="dish-detail-ring ring-two" /><span className="dish-detail-number">MS · {String(menuPage + 1).padStart(2, '0')}</span><a className="dish-photo-credit" href={selectedExperience.photo.creditUrl} target="_blank" rel="noreferrer">Representative photo · {selectedExperience.photo.credit} · <span>{selectedExperience.photo.license}</span></a></div>
-            <div className="dish-detail-copy"><p className="eyebrow gold">{selectedExperience.section} · {selectedDish.note ?? 'Maison Solène'}</p><h2>{selectedDish.name}</h2><p className="dish-detail-lede">{selectedDish.description}</p><p className="dish-detail-price">{formatKes(selectedDish.price)} <small>{formatUsdEstimate(selectedDish.price)}</small></p><p className="dish-detail-story">{selectedExperience.story}</p><div className="dish-detail-specs"><div><span>Preparation</span><strong>{selectedExperience.technique}</strong></div><div><span>Seasonal note</span><strong>{selectedExperience.pairing}</strong></div></div><div className="dish-detail-actions"><button className="button button-gold" onClick={() => addToOrder(selectedDish)}><ShoppingBag size={16} /> Add to order</button><a className="text-button light" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${selectedDish.name} Swahili coast recipe`)}`} target="_blank" rel="noreferrer">Explore the dish <ArrowUpRight size={16} /></a><button className="text-button light" onClick={() => setSelectedDish(null)}>Return to menu <ArrowLeft size={16} /></button></div><div className="dish-detail-steps"><span><b>01</b> Gather</span><span><b>02</b> Spice</span><span><b>03</b> Prepare</span><span><b>04</b> Share</span></div></div>
+            <div className="dish-detail-copy"><p className="eyebrow gold">{selectedExperience.section} · {selectedDish.note ?? 'Maison Solène'}</p><h2>{selectedDish.name}</h2><p className="dish-detail-lede">{selectedDish.description}</p><p className="dish-detail-price">{formatKes(selectedDish.price)} <small>{formatUsdEstimate(selectedDish.price)}</small></p><p className="dish-detail-story">{selectedExperience.story}</p><div className="dish-detail-specs"><div><span>Preparation</span><strong>{selectedExperience.technique}</strong></div><div><span>Seasonal note</span><strong>{selectedExperience.pairing}</strong></div></div><div className="dish-detail-actions"><button className="button button-gold" onClick={() => addToOrder(selectedDish)}><ShoppingBag size={16} /> Add to order</button><a className="text-button light" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${selectedDish.name} recipe`)}`} target="_blank" rel="noreferrer">Explore the dish <ArrowUpRight size={16} /></a><button className="text-button light" onClick={() => setSelectedDish(null)}>Return to menu <ArrowLeft size={16} /></button></div><div className="dish-detail-steps"><span><b>01</b> Gather</span><span><b>02</b> Spice</span><span><b>03</b> Prepare</span><span><b>04</b> Share</span></div></div>
           </div>
         </div>
       )}
@@ -734,7 +685,7 @@ function App() {
         <div className="modal-backdrop order-modal" role="dialog" aria-modal="true" aria-label="Your order">
           <button className="modal-close" onClick={() => setOrderOpen(false)} aria-label="Close order"><X size={20} /></button>
           <div className="order-panel">
-            {orderState === 'success' ? <div className="booking-success"><div className="success-icon"><Check size={24} /></div><p className="eyebrow gold">Request received</p><h2>Asante<br /><i>karibu.</i></h2><p>Your order request is with our team. We will confirm availability and final pricing with you at {orderForm.email}.</p><button className="button button-gold" onClick={() => { setOrderOpen(false); setCart([]); setOrderForm(initialOrderForm); setOrderState('idle'); }}>Close <ArrowRight size={16} /></button></div> : <><div className="order-heading"><p className="eyebrow gold">From the coast</p><h2>Your<br /><i>order.</i></h2><p>Choose a few plates to enjoy at your table. We will confirm availability and the final details with you.</p></div>{cart.length === 0 ? <div className="order-empty"><ShoppingBag size={24} /><p>Your order is waiting for its first plate.</p><button className="text-button dark" onClick={() => { setOrderOpen(false); setMenuOpen(true); }}>Explore the menu <ArrowRight size={16} /></button></div> : <><div className="order-lines">{cart.map((item) => <div className="order-line" key={item.name}><div><strong>{item.name}</strong><span>{item.description}</span></div><div className="order-line-actions"><div className="order-line-price"><strong>{formatKes(item.price * item.quantity)}</strong><small>{formatUsdEstimate(item.price * item.quantity)}</small></div><div className="mini-stepper"><button type="button" onClick={() => changeOrderQuantity(item.name, -1)} aria-label={`Remove one ${item.name}`}><Minus size={12} /></button><span>{item.quantity}</span><button type="button" onClick={() => changeOrderQuantity(item.name, 1)} aria-label={`Add one ${item.name}`}><Plus size={12} /></button></div></div></div>)}</div><div className="order-total"><span>Estimated total</span><strong>{formatKes(cartTotal)}<small>{formatUsdEstimate(cartTotal)}</small></strong></div><p className="order-currency-note">{currencyNote} Prices are suggested estimates and are not a payment quote.</p><form className="booking-form order-form" onSubmit={handleOrderSubmit}><label><span>Your name</span><input required type="text" placeholder="First and last name" value={orderForm.name} onChange={(event) => setOrderForm({ ...orderForm, name: event.target.value })} /></label><div className="form-row"><label><span>Email</span><input required type="email" placeholder="you@example.com" value={orderForm.email} onChange={(event) => setOrderForm({ ...orderForm, email: event.target.value })} /></label><label><span>Phone</span><input required type="tel" placeholder="+254 7XX XXX XXX" value={orderForm.phone} onChange={(event) => setOrderForm({ ...orderForm, phone: event.target.value })} /></label></div><label><span>Notes for the kitchen</span><textarea rows={3} placeholder="Dietary notes, timing, or a little something else..." value={orderForm.requests} onChange={(event) => setOrderForm({ ...orderForm, requests: event.target.value })} /></label>{orderState === 'error' && <p className="form-error">We could not send that order request just now. Please try again.</p>}<button className="button button-gold submit-button" disabled={orderState === 'submitting'}>{orderState === 'submitting' ? 'Sending your request...' : 'Request this order'} <ArrowRight size={16} /></button><p className="form-fineprint">This is an order request, not a payment. We will confirm availability and final pricing.</p></form></>}</>}
+            {orderState === 'success' ? <div className="booking-success"><div className="success-icon"><Check size={24} /></div><p className="eyebrow gold">Request received</p><h2>Asante<br /><i>karibu.</i></h2><p>Your order request is with our team. We will confirm availability and final pricing with you at {orderForm.email}.</p><button className="button button-gold" onClick={() => { setOrderOpen(false); setCart([]); setOrderForm(initialOrderForm); setOrderState('idle'); }}>Close <ArrowRight size={16} /></button></div> : <>            <div className="order-heading"><p className="eyebrow gold">Across the menu</p><h2>Your<br /><i>order.</i></h2><p>Choose a few plates to enjoy at your table. We will confirm availability and the final details with you.</p></div>{cart.length === 0 ? <div className="order-empty"><ShoppingBag size={24} /><p>Your order is waiting for its first plate.</p><button className="text-button dark" onClick={() => { setOrderOpen(false); setMenuOpen(true); }}>Explore the menu <ArrowRight size={16} /></button></div> : <><div className="order-lines">{cart.map((item) => <div className="order-line" key={item.name}><div><strong>{item.name}</strong><span>{item.description}</span></div><div className="order-line-actions"><div className="order-line-price"><strong>{formatKes(item.price * item.quantity)}</strong><small>{formatUsdEstimate(item.price * item.quantity)}</small></div><div className="mini-stepper"><button type="button" onClick={() => changeOrderQuantity(item.name, -1)} aria-label={`Remove one ${item.name}`}><Minus size={12} /></button><span>{item.quantity}</span><button type="button" onClick={() => changeOrderQuantity(item.name, 1)} aria-label={`Add one ${item.name}`}><Plus size={12} /></button></div></div></div>)}</div><div className="order-total"><span>Estimated total</span><strong>{formatKes(cartTotal)}<small>{formatUsdEstimate(cartTotal)}</small></strong></div><p className="order-currency-note">{currencyNote} Prices are suggested estimates and are not a payment quote.</p><form className="booking-form order-form" onSubmit={handleOrderSubmit}><label><span>Your name</span><input required type="text" placeholder="First and last name" value={orderForm.name} onChange={(event) => setOrderForm({ ...orderForm, name: event.target.value })} /></label><div className="form-row"><label><span>Email</span><input required type="email" placeholder="you@example.com" value={orderForm.email} onChange={(event) => setOrderForm({ ...orderForm, email: event.target.value })} /></label><label><span>Phone</span><input required type="tel" placeholder="+254 7XX XXX XXX" value={orderForm.phone} onChange={(event) => setOrderForm({ ...orderForm, phone: event.target.value })} /></label></div><label><span>Notes for the kitchen</span><textarea rows={3} placeholder="Dietary notes, timing, or a little something else..." value={orderForm.requests} onChange={(event) => setOrderForm({ ...orderForm, requests: event.target.value })} /></label>{orderState === 'error' && <p className="form-error">We could not send that order request just now. Please try again.</p>}<button className="button button-gold submit-button" disabled={orderState === 'submitting'}>{orderState === 'submitting' ? 'Sending your request...' : 'Request this order'} <ArrowRight size={16} /></button><p className="form-fineprint">This is an order request, not a payment. We will confirm availability and final pricing.</p></form></>}</>}
           </div>
         </div>
       )}

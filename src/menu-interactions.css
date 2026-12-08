@@ -619,13 +619,6 @@
   text-decoration: underline;
 }
 
-.hero-photo-credit {
-  position: absolute;
-  z-index: 2;
-  right: 6vw;
-  bottom: 74px;
-}
-
 .story-image {
   position: relative;
 }
@@ -677,12 +670,6 @@
 }
 
 @media (max-width: 600px) {
-  .hero-photo-credit {
-    right: 8vw;
-    bottom: 50px;
-    font-size: 7px;
-  }
-
   .dish-photo-credit {
     bottom: 52px;
     left: 22px;
