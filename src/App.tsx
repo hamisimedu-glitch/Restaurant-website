@@ -1,4 +1,4 @@
-import { FormEvent, TouchEvent as ReactTouchEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, MouseEvent as ReactMouseEvent, TouchEvent as ReactTouchEvent, useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -369,6 +369,14 @@ function App() {
   };
   const previousPage = () => flipPage('prev');
   const advancePage = () => flipPage('next');
+  const handleBookPageClick = (event: ReactMouseEvent<HTMLElement>, direction: 'next' | 'prev') => {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      const { left, width } = event.currentTarget.getBoundingClientRect();
+      flipPage(event.clientX - left >= width / 2 - 1 ? 'next' : 'prev');
+      return;
+    }
+    flipPage(direction);
+  };
   const handleMenuTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
     menuTouchStart.current = event.changedTouches[0]?.clientX ?? null;
   };
@@ -396,25 +404,40 @@ function App() {
             <button key={item.target} onClick={() => scrollTo(item.target)}>{item.label}</button>
           ))}
         </nav>
-        <button className="header-order" onClick={openOrder} aria-label={`Open order${cartQuantity ? `, ${cartQuantity} item${cartQuantity === 1 ? '' : 's'}` : ''}`}><ShoppingBag size={16} /><span>Order {cartQuantity > 0 && <b>{cartQuantity}</b>}</span></button>
+        <button
+          className={`header-order${cartQuantity > 0 ? ' has-items' : ''}`}
+          type="button"
+          onClick={openOrder}
+          aria-label={`Open order${cartQuantity ? `, ${cartQuantity} item${cartQuantity === 1 ? '' : 's'}` : ''}`}
+          aria-haspopup="dialog"
+          aria-expanded={orderOpen}
+        >
+          <span className="header-order-icon" aria-hidden="true"><ShoppingBag size={17} /></span>
+          <span className="header-order-label">Order</span>
+          {cartQuantity > 0 && <span className="header-order-count" aria-hidden="true">{cartQuantity}</span>}
+        </button>
         <button className="theme-toggle" onClick={() => setLightMode((mode) => !mode)} aria-label={lightMode ? 'Switch to dark mode' : 'Switch to light mode'} title={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}>{lightMode ? <Moon size={16} /> : <Sun size={16} />}</button>
         <button className="header-booking" onClick={openReservation}>Book a table <ArrowUpRight size={15} /></button>
-        <button className="mobile-menu-trigger" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Open navigation">
+        <button className="mobile-menu-trigger" type="button" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNavOpen} aria-controls="mobile-nav-panel">
           {mobileNavOpen ? <X size={22} /> : <MenuIcon size={22} />}
         </button>
       </header>
 
       {mobileNavOpen && (
-        <div className="mobile-nav-panel">
+        <nav className="mobile-nav-panel" id="mobile-nav-panel" aria-label="Mobile navigation">
           {navItems.map((item, index) => (
             <button key={item.target} onClick={() => scrollTo(item.target)}>
               <span>0{index + 1}</span>{item.label}<ArrowUpRight size={18} />
             </button>
           ))}
-          <button className="mobile-nav-book" onClick={openReservation}>Book a table <ArrowUpRight size={18} /></button>
-          <button className="mobile-nav-order" onClick={openOrder}><span>Your order {cartQuantity > 0 && `· ${cartQuantity}`}</span><ShoppingBag size={17} /></button>
-          <button className="mobile-nav-theme" onClick={() => setLightMode((mode) => !mode)}><span>{lightMode ? 'Dark room' : 'Light room'}</span>{lightMode ? <Moon size={17} /> : <Sun size={17} />}</button>
-        </div>
+          <button className="mobile-nav-book" type="button" onClick={openReservation}>Book a table <ArrowUpRight size={18} /></button>
+          <button className="mobile-nav-order" type="button" onClick={openOrder} aria-haspopup="dialog" aria-expanded={orderOpen} aria-label={`Open order${cartQuantity ? `, ${cartQuantity} item${cartQuantity === 1 ? '' : 's'}` : ''}`}>
+            <span>Your order</span>
+            {cartQuantity > 0 && <span className="mobile-order-count">{cartQuantity} {cartQuantity === 1 ? 'item' : 'items'}</span>}
+            <ShoppingBag size={18} aria-hidden="true" />
+          </button>
+          <button className="mobile-nav-theme" type="button" onClick={() => setLightMode((mode) => !mode)}><span>{lightMode ? 'Dark room' : 'Light room'}</span>{lightMode ? <Moon size={17} /> : <Sun size={17} />}</button>
+        </nav>
       )}
 
       <main>
@@ -493,7 +516,13 @@ function App() {
           <div className="menu-spark" aria-hidden="true">✦</div>
           <div className="section-topline"><p className="eyebrow light"><span /> A considered selection</p><span className="section-count">04 / 06</span></div>
           <div className="menu-intro"><div><p className="eyebrow gold">The Maison menu</p><h2>Turn the<br /><i>page.</i></h2></div><div className="menu-intro-copy"><p>Our menu changes with the light. Open a little window into what is being poured, plated and shared tonight.</p><button className="button button-outline" onClick={() => { setMenuPage(0); setMenuOpen(true); }}>Open the menu <ArrowUpRight size={16} /></button></div></div>
-          <div className="menu-preview" onClick={() => setMenuOpen(true)} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter') setMenuOpen(true); }}>
+          <div className="menu-preview" onClick={() => { setMenuPage(0); setMenuOpen(true); }} role="button" tabIndex={0} aria-label="Open the Maison Solène menu" onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              setMenuPage(0);
+              setMenuOpen(true);
+            }
+          }}>
             <div className="preview-cover"><span className="preview-crest">✦</span><span className="preview-name">Maison<br /><i>Solène</i></span><span className="preview-rule" /><span className="preview-detail">A world of tastes awaits</span></div>
             <div className="preview-page"><p>Tonight's offering</p><strong>Fire · Field · Sea</strong><span>Turn to explore <ArrowRight size={14} /></span></div>
             <div className="preview-cover-back"><span>MS</span></div>
@@ -519,15 +548,48 @@ function App() {
 
       {menuOpen && (
         <div className="modal-backdrop menu-modal" role="dialog" aria-modal="true" aria-label="Maison Solène menu">
-          <button className="modal-close" onClick={() => { setMenuOpen(false); setSelectedDish(null); }} aria-label="Close menu"><X size={20} /></button>
-          <div className={`book-shell ${turnDirection ? `is-turning turn-${turnDirection}` : ''}`} onTouchStart={handleMenuTouchStart} onTouchEnd={handleMenuTouchEnd}>
+          <button className="modal-close" type="button" onClick={() => { setMenuOpen(false); setSelectedDish(null); }} aria-label="Close menu"><X size={20} /></button>
+          <div className={`book-shell ${turnDirection ? `is-turning turn-${turnDirection}` : ''}`} role="group" aria-label="Interactive menu pages" onTouchStart={handleMenuTouchStart} onTouchEnd={handleMenuTouchEnd}>
             <div className="book-spine" />
             {turnDirection && <div className={`book-turning-page turn-${turnDirection}`} aria-hidden="true"><span>Maison Solène</span></div>}
-            <div className="book-page book-left" onClick={previousPage} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') previousPage(); }}><p className="book-eyebrow">Maison Solène · Copenhagen</p><h3>{currentPage.section}</h3><span className="book-page-rule" /><p className="book-eyebrow">{currentPage.eyebrow}</p>{currentPage.items.map((item) => <div className="book-item" key={item.name} role="button" tabIndex={0} onClick={(event) => { event.stopPropagation(); setSelectedDish(item); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.stopPropagation(); setSelectedDish(item); } }}><div><h4>{item.name} {item.note && <small>{item.note}</small>}</h4><p>{item.description}</p></div><strong>{item.price}</strong></div>)}<span className="book-number">{String(menuPage + 1).padStart(2, '0')}</span></div>
-            <div className="book-page book-right" onClick={advancePage} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') advancePage(); }}><p className="book-eyebrow">Tonight's pour</p><div className="book-illustration"><div className="illustration-ring" /><div className="illustration-cup"><span /></div><div className="illustration-steam" /></div><h3>{nextPage.section}</h3><span className="book-page-rule" /><p className="book-eyebrow">{nextPage.eyebrow}</p>{nextPage.items.slice(0, 3).map((item) => <div className="book-item" key={item.name} role="button" tabIndex={0} onClick={(event) => { event.stopPropagation(); setSelectedDish(item); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.stopPropagation(); setSelectedDish(item); } }}><div><h4>{item.name} {item.note && <small>{item.note}</small>}</h4><p>{item.description}</p></div><strong>{item.price}</strong></div>)}<span className="book-number">{String(menuPage + 2).padStart(2, '0')}</span></div>
+            <article className="book-page book-left" onClick={(event) => handleBookPageClick(event, 'prev')}>
+              <p className="book-eyebrow">Maison Solène · Copenhagen</p>
+              <h3>{currentPage.section}</h3>
+              <span className="book-page-rule" />
+              <p className="book-eyebrow">{currentPage.eyebrow}</p>
+              {currentPage.items.map((item) => (
+                <button className="book-item" type="button" key={item.name} aria-label={`Explore ${item.name}, ${item.price === 'MP' ? 'market price' : `€${item.price}`}`} onClick={(event) => { event.stopPropagation(); setSelectedDish(item); }}>
+                  <span className="book-item-copy"><span className="book-item-title">{item.name} {item.note && <small>{item.note}</small>}</span><span className="book-item-description">{item.description}</span></span>
+                  <strong>{item.price}</strong>
+                </button>
+              ))}
+              <span className="book-number">{String(menuPage + 1).padStart(2, '0')}</span>
+            </article>
+            <article className="book-page book-right" onClick={(event) => handleBookPageClick(event, 'next')}>
+              <p className="book-eyebrow">Tonight's pour</p>
+              <div className="book-illustration"><div className="illustration-ring" /><div className="illustration-cup"><span /></div><div className="illustration-steam" /></div>
+              <h3>{nextPage.section}</h3>
+              <span className="book-page-rule" />
+              <p className="book-eyebrow">{nextPage.eyebrow}</p>
+              {nextPage.items.slice(0, 3).map((item) => (
+                <button className="book-item" type="button" key={item.name} aria-label={`Explore ${item.name}, ${item.price === 'MP' ? 'market price' : `€${item.price}`}`} onClick={(event) => { event.stopPropagation(); setSelectedDish(item); }}>
+                  <span className="book-item-copy"><span className="book-item-title">{item.name} {item.note && <small>{item.note}</small>}</span><span className="book-item-description">{item.description}</span></span>
+                  <strong>{item.price}</strong>
+                </button>
+              ))}
+              <span className="book-number">{String(menuPage + 2).padStart(2, '0')}</span>
+            </article>
           </div>
-          <div className="book-guide"><span><ChevronLeft size={13} /> Tap left or swipe right to go back</span><span>Tap a dish to explore and order</span><span>Tap right or swipe left for next</span></div>
-          <div className={`book-controls ${turnDirection ? 'is-disabled' : ''}`}><button onClick={previousPage} disabled={Boolean(turnDirection)}><ChevronLeft size={18} /> Previous</button><span>{menuPage + 1} / {menuPages.length}</span><button onClick={advancePage} disabled={Boolean(turnDirection)}>Next <ChevronRight size={18} /></button></div>
+          <div className="book-guide" aria-label="How to use the menu">
+            <span><ChevronLeft size={13} /> Tap left side or swipe right to go back</span>
+            <span><Sparkles size={13} /> Tap a dish to view details</span>
+            <span>Tap right side or swipe left to continue <ChevronRight size={13} /></span>
+          </div>
+          <div className={`book-controls ${turnDirection ? 'is-disabled' : ''}`} role="group" aria-label="Menu page controls">
+            <button type="button" onClick={previousPage} disabled={Boolean(turnDirection)} aria-label="Previous menu page"><ChevronLeft size={18} /> Previous</button>
+            <span aria-live="polite">{menuPage + 1} / {menuPages.length}</span>
+            <button type="button" onClick={advancePage} disabled={Boolean(turnDirection)} aria-label="Next menu page">Next <ChevronRight size={18} /></button>
+          </div>
         </div>
       )}
 
