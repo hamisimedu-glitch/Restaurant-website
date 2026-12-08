@@ -118,6 +118,10 @@ const photos = {
   chai: unsplashPhoto('photo-1567922045116-2a00fae2ed03', 'A small bowl of amber tea nestled among green leaves', 'Aniketh Kanukurthi', 'bowl-of-amber-liquid-in-foliage-Qaor6nxikUM'),
   madafu: unsplashPhoto('photo-1588413336009-1f4219f2d5dd', 'A cracked coconut splashing fresh coconut water', 'Tijana Drndarski', 'brown-and-white-cake-with-white-candle-SJxDhVZR30I'),
   passionFruit: unsplashPhoto('photo-1621248472004-6f966857d368', 'A glass of passion fruit drink', 'Lottie Griffiths', 'brown-and-black-liquid-in-clear-drinking-glass-xBdaEbjcUvs'),
+  orangeJuice: unsplashPhoto('photo-1600271886742-f049cd451bba', 'Orange juice in a clear drinking glass', 'ABHISHEK HAJARE', 'orange-juice-in-clear-drinking-glass-kkrXVKK-jhg'),
+  watermelonDrink: unsplashPhoto('photo-1683531658992-b78c311900a3', 'Two glasses of watermelon drink with black straws', 'rohollah saberi', 'two-glasses-of-watermelon-drink-with-a-black-straw-nw7rJ98OBcE'),
+  lemonSoda: unsplashPhoto('photo-1623084921164-4a8c5c37a912', 'A clear glass of lemon juice', 'Laura Chouette', 'clear-drinking-glass-with-lemon-juice-TecD-1MTMiE'),
+  cola: unsplashPhoto('photo-1581636625402-29b2a704ef13', 'Cola with ice and lemon', 'David Foodphototasty', 'clear-drinking-glass-with-ice-cubes-and-lemon-h7a8RsZFzgc'),
 };
 
 const kesNumberFormatter = new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 });
@@ -222,6 +226,17 @@ const menuPages: MenuPage[] = [
       { name: 'Kenyan Coffee', description: 'Freshly brewed coffee, ask for today’s roast', price: 450, image: photos.coffee },
       { name: 'Fresh Madafu', description: 'Young coconut water, freshly cracked and served chilled', price: 500, image: photos.madafu },
       { name: 'Passion Fruit & Lime Soda', description: 'Passion fruit, lime, sparkling water', price: 480, image: photos.passionFruit },
+    ],
+  },
+  {
+    section: 'Juices & soft drinks',
+    eyebrow: 'Freshly poured · all non-alcoholic',
+    photo: photos.orangeJuice,
+    items: [
+      { name: 'Fresh Orange Juice', description: 'Freshly squeezed oranges, served chilled', price: 650, image: photos.orangeJuice },
+      { name: 'Watermelon & Lime Cooler', description: 'Watermelon, fresh lime and crushed ice', price: 650, image: photos.watermelonDrink },
+      { name: 'Sparkling Lemon & Lime', description: 'Fresh lemon, lime and chilled soda water', price: 550, image: photos.lemonSoda },
+      { name: 'Cola with Lime', description: 'Chilled cola, fresh lime and ice', price: 400, image: photos.cola },
     ],
   },
 ];
@@ -628,7 +643,7 @@ function App() {
         <section className="menu-section section-burgundy" id="menu">
           <div className="menu-spark" aria-hidden="true">✦</div>
           <div className="section-topline"><p className="eyebrow light"><span /> Suggested Nyali pricing · KSh</p><span className="section-count">04 / 06</span></div>
-          <div className="menu-intro"><div><p className="eyebrow gold">The Maison menu</p><h2>Turn the<br /><i>page.</i></h2></div><div className="menu-intro-copy"><p>Explore Swahili Coast classics, African and Indian Ocean plates, Mediterranean and European favourites, Asian dishes, plant-forward options and more. Prices are suggested estimates in Kenyan shillings; USD equivalents are approximate. Food photography is representative; actual plating may vary.</p><button className="button button-outline" onClick={() => { setMenuPage(0); setMenuOpen(true); }}>Open the menu <ArrowUpRight size={16} /></button></div></div>
+          <div className="menu-intro"><div><p className="eyebrow gold">The Maison menu</p><h2>Turn the<br /><i>page.</i></h2></div><div className="menu-intro-copy"><p>Explore Swahili Coast classics, international plates, coffee, Kenyan chai, fresh juices, soft drinks and non-alcoholic coolers. Prices are suggested estimates in Kenyan shillings; USD equivalents are approximate. Menu photography is representative.</p><button className="button button-outline" onClick={() => { setMenuPage(0); setMenuOpen(true); }}>Open the menu <ArrowUpRight size={16} /></button></div></div>
           <div className="menu-preview" onClick={() => { setMenuPage(0); setMenuOpen(true); }} role="button" tabIndex={0} aria-label="Open the Maison Solène menu" onKeyDown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
@@ -639,6 +654,27 @@ function App() {
             <div className="preview-cover"><span className="preview-crest">✦</span><span className="preview-name">Maison<br /><i>Solène</i></span><span className="preview-rule" /><span className="preview-detail">A world at your table</span></div>
             <div className="preview-page"><p>From Nyali</p><strong>Coast · Culture · Cuisine</strong><span>Turn to explore <ArrowRight size={14} /></span></div>
             <div className="preview-cover-back"><span>MS</span></div>
+          </div>
+          <div className="drinks-preview">
+            <div className="drinks-preview-copy">
+              <p className="eyebrow gold">Coffee · coolers · soft drinks</p>
+              <h3>Something to sip.</h3>
+              <p>Fresh Kenyan coffee and chai, madafu, juices and sparkling favourites — all alcohol-free.</p>
+              <button className="button button-outline" type="button" onClick={() => { setMenuPage(menuPages.length - 1); setMenuOpen(true); }}>Explore non-alcoholic drinks <ArrowUpRight size={16} /></button>
+            </div>
+            <div className="drinks-preview-gallery">
+              {[
+                { name: 'Kenyan coffee', photo: photos.coffee },
+                { name: 'Fresh orange juice', photo: photos.orangeJuice },
+                { name: 'Watermelon cooler', photo: photos.watermelonDrink },
+              ].map(({ name, photo }) => (
+                <figure className="drink-highlight" key={name}>
+                  <img src={photo.src} alt={photo.alt} width="1800" height="1350" loading="lazy" decoding="async" />
+                  <a className="photo-credit card-photo-credit" href={photo.creditUrl} target="_blank" rel="noreferrer">Photo: {photo.credit} · {photo.license}</a>
+                  <figcaption>{name}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 

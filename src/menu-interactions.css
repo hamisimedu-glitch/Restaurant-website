@@ -1317,3 +1317,139 @@
     right: -220px;
   }
 }
+
+.drinks-preview {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  width: 100%;
+  max-width: 1080px;
+  margin: clamp(68px, 8vw, 104px) auto 0;
+  padding-top: clamp(24px, 3vw, 38px);
+  border-top: 1px solid rgba(244, 235, 221, .24);
+}
+
+.drinks-preview-copy .eyebrow {
+  margin-bottom: 16px;
+}
+
+.drinks-preview-copy h3 {
+  margin: 0;
+  color: var(--cream);
+  font: clamp(34px, 4vw, 48px)/1.04 'Playfair Display', serif;
+  letter-spacing: -.035em;
+}
+
+.drinks-preview-copy > p:not(.eyebrow) {
+  max-width: 360px;
+  margin: 16px 0 22px;
+  color: rgba(244, 235, 221, .72);
+  font: 15px/1.65 'Playfair Display', serif;
+}
+
+.drinks-preview-copy .button {
+  justify-content: space-between;
+}
+
+.drinks-preview-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+}
+
+.drink-highlight {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #20332e;
+}
+
+.drink-highlight img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.drink-highlight:hover img {
+  transform: scale(1.05);
+}
+
+.drink-highlight:after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(17, 26, 24, .72));
+  content: '';
+  pointer-events: none;
+}
+
+.drink-highlight .card-photo-credit {
+  top: 8px;
+  right: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 5px;
+  font-size: 7px;
+}
+
+.drink-highlight figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  color: #fff9f0;
+  font: 9px/1.4 'DM Mono', monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .8);
+}
+
+.light-mode .drinks-preview {
+  border-color: rgba(36, 19, 15, .25);
+}
+
+.light-mode .drinks-preview-copy > p:not(.eyebrow) {
+  color: rgba(36, 19, 15, .68);
+}
+
+@media (max-width: 900px) {
+  .drinks-preview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .drinks-preview-copy {
+    max-width: 560px;
+  }
+
+  .drinks-preview-gallery {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .drinks-preview {
+    gap: 24px;
+    margin-top: 58px;
+  }
+
+  .drinks-preview-copy .button {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .drinks-preview-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .drink-highlight:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 6px);
+    justify-self: center;
+  }
+}
