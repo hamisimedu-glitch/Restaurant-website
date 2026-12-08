@@ -283,6 +283,7 @@ const initialOrderForm: OrderForm = {
 };
 
 function App() {
+  const [loaderState, setLoaderState] = useState<'visible' | 'fading' | 'hidden'>('visible');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPage, setMenuPage] = useState(0);
@@ -302,6 +303,15 @@ function App() {
   const [orderState, setOrderState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [orderForm, setOrderForm] = useState<OrderForm>(initialOrderForm);
   const menuTouchStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    const fadeTimer = window.setTimeout(() => setLoaderState('fading'), 1300);
+    const hideTimer = window.setTimeout(() => setLoaderState('hidden'), 1850);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem('maison-solene-theme', lightMode ? 'light' : 'dark');
@@ -494,7 +504,37 @@ function App() {
   };
 
   return (
-    <div className={`app-shell ${lightMode ? 'light-mode' : ''}`}>
+    <>
+      {loaderState !== 'hidden' && (
+        <div
+          className={`site-loader${loaderState === 'fading' ? ' is-fading' : ''}`}
+          role="status"
+          aria-live="polite"
+          aria-label="Preparing your Maison Solène experience"
+          aria-hidden={loaderState === 'fading'}
+        >
+          <div className="loader-panel">
+            <p className="loader-brand">Maison <em>Solène</em></p>
+            <div className="loader-art" aria-hidden="true">
+              <span className="loader-steam steam-one" />
+              <span className="loader-steam steam-two" />
+              <span className="loader-steam steam-three" />
+              <div className="loader-plate">
+                <span className="loader-cloche">
+                  <span className="loader-cloche-knob" />
+                  <span className="loader-cloche-dome" />
+                  <span className="loader-cloche-base" />
+                </span>
+              </div>
+            </div>
+            <p className="loader-kicker">Nyali · Mombasa · Kenya</p>
+            <h1 className="loader-title">A table worth arriving for.</h1>
+            <div className="loader-progress" aria-hidden="true"><span /></div>
+            <p className="loader-caption">Preparing your experience</p>
+          </div>
+        </div>
+      )}
+      <div className={`app-shell ${lightMode ? 'light-mode' : ''}`}>
       <div className="cursor-orb" aria-hidden="true" />
       <div className="pour-line" aria-hidden="true"><span /></div>
 
@@ -775,7 +815,8 @@ function App() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 
