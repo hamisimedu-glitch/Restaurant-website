@@ -83,12 +83,17 @@ function formatTime(value: string) {
   });
 }
 
+function getErrorText(error: unknown) {
+  return error instanceof Error ? error.message : 'An unexpected error occurred.';
+}
+
 function AdminDashboard() {
   const [session, setSession] = useState<Session | null>(null);
   const sessionUserId = session?.user.id;
   const sessionAccessToken = session?.access_token;
   const [authReady, setAuthReady] = useState(false);
   const [authorized, setAuthorized] = useState(false);
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
   const [section, setSection] = useState<Section>('orders');
   const [orders, setOrders] = useState<OrderRequest[]>([]);
   const [reservations, setReservations] = useState<Reservation[]>([]);
@@ -133,45 +138,72 @@ function AdminDashboard() {
     if (!supabase) return;
     setBusy(true);
     setErrorMessage('');
-    const [orderResult, reservationResult, menuResult] = await Promise.all([
-      supabase.from('order_requests').select('*').order('created_at', { ascending: false }),
-      supabase.from('reservations').select('*').order('reservation_date', { ascending: true }),
-      supabase.from('menu_items').select('*').order('category', { ascending: true }).order('sort_order', { ascending: true }),
-    ]);
-    const failedResult = orderResult.error ?? reservationResult.error ?? menuResult.error;
-    if (failedResult) {
-      setErrorMessage(`Could not load dashboard data: ${failedResult.message}`);
-    } else {
-      setOrders((orderResult.data ?? []) as OrderRequest[]);
-      setReservations((reservationResult.data ?? []) as Reservation[]);
-      setMenuItems((menuResult.data ?? []) as MenuRecord[]);
+    try {
+      const [orderResult, reservationResult, menuResult] = await Promise.all([
+        supabase.from('order_requests').select('*').order('created_at', { ascending: false }),
+        supabase.from('reservations').select('*').order('reservation_date', { ascending: true }),
+        supabase.from('menu_items').select('*').order('category', { ascending: true }).order('sort_order', { ascending: true }),
+      ]);
+      const failedResult = orderResult.error ?? reservationResult.error ?? menuResult.error;
+      if (failedResult) {
+        setErrorMessage(`Could not load dashboard data: ${failedResult.message}`);
+      } else {
+        setOrders((orderResult.data ?? []) as OrderRequest[]);
+        setReservations((reservationResult.data ?? []) as Reservation[]);
+        setMenuItems((menuResult.data ?? []) as MenuRecord[]);
+      }
+    } catch (error) {
+      setErrorMessage(`Could not load dashboard data: ${getErrorText(error)}`);
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   };
 
   useEffect(() => {
-    if (!sessionUserId || !sessionAccessToken || !supabase) return;
+    if (!sessionUserId || !supabase) return;
+    if (!sessionAccessToken) {
+      setErrorMessage('Your staff session is missing an access token. Sign out and sign in again.');
+      setBusy(false);
+      return;
+    }
+    const client = supabase;
     let active = true;
-    setBusy(true);
-    void supabase.rpc('is_restaurant_admin').then(async ({ data, error }) => {
-      if (!active) return;
-      if (error) {
-        setErrorMessage(`Could not verify staff access: ${error.message}`);
-        setBusy(false);
-        return;
-      }
-      if (data !== true) {
-        setErrorMessage('This account is not authorized for restaurant staff tools.');
-        setBusy(false);
-        return;
-      }
-      setAuthorized(true);
-      await loadDashboard();
+    let timedOut = false;
+    let timeoutId = 0;
+    const verificationTimeout = new Promise<never>((_resolve, reject) => {
+      timeoutId = window.setTimeout(() => {
+        timedOut = true;
+        reject(new Error('Staff verification timed out. Check your connection and Supabase setup, then try again.'));
+      }, 15000);
     });
+    const verifyStaffAccess = async () => {
+      setBusy(true);
+      setErrorMessage('');
+      try {
+        await Promise.race([
+          (async () => {
+            const { data, error } = await client.rpc('is_restaurant_admin');
+            if (error) throw new Error(`Could not verify staff access: ${error.message}`);
+            if (data !== true) throw new Error('This account is not authorized for restaurant staff tools.');
+            if (!active || timedOut) return;
+            setAuthorized(true);
+            await loadDashboard();
+          })(),
+          verificationTimeout,
+        ]);
+      } catch (error) {
+        if (active) setErrorMessage(getErrorText(error));
+      } finally {
+        window.clearTimeout(timeoutId);
+        if (active) setBusy(false);
+      }
+    };
+    void verifyStaffAccess();
     return () => {
       active = false;
+      window.clearTimeout(timeoutId);
     };
-  }, [sessionAccessToken, sessionUserId]);
+  }, [sessionAccessToken, sessionUserId, verificationAttempt]);
 
   const pendingCount = useMemo(() => orders.filter((order) => order.status === 'new').length, [orders]);
   const kitchenCount = useMemo(() => orders.filter((order) => order.status === 'preparing' || order.status === 'ready').length, [orders]);
@@ -339,8 +371,9 @@ function AdminDashboard() {
         <section className="admin-login-card">
           <div className="admin-brand-mark">MS</div>
           <p className="admin-kicker">Staff access</p>
-          <h1>{errorMessage ? 'Access<br />denied.' : 'Checking<br /><i>access.</i>'}</h1>
+          <h1>{errorMessage ? <>Access<br /><i>denied.</i></> : <>Checking<br /><i>access.</i></>}</h1>
           {errorMessage ? <p className="admin-alert"><CircleAlert size={16} />{errorMessage}</p> : <p className="admin-muted"><span className="admin-spinner" /> Verifying restaurant staff access…</p>}
+          {errorMessage && <button className="admin-primary-button" type="button" onClick={() => setVerificationAttempt((attempt) => attempt + 1)}>Try again</button>}
           <button className="admin-primary-button" type="button" onClick={() => void signOut()}>Sign out</button>
         </section>
       </main>
