@@ -331,6 +331,15 @@ function App() {
   }, [lightMode]);
 
   useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
     if (!supabase) return;
     let active = true;
     void supabase.from('menu_items')
@@ -867,6 +876,68 @@ function App() {
               ))}
               <span className="book-number">{String(menuPage + 2).padStart(2, '0')}</span>
             </article>
+          </div>
+          <div className="mobile-menu-layout">
+            <div className="mobile-menu-topline">
+              <span>Maison Solène · menu</span>
+              <span>{menuPage + 1} / {restaurantMenuPages.length}</span>
+            </div>
+            <nav className="mobile-menu-categories" aria-label="Menu categories">
+              {restaurantMenuPages.map((page, index) => (
+                <button
+                  className={index === menuPage ? 'is-active' : ''}
+                  type="button"
+                  key={page.section}
+                  aria-pressed={index === menuPage}
+                  onClick={() => setMenuPage(index)}
+                >
+                  {page.section}
+                </button>
+              ))}
+            </nav>
+            <section className="mobile-menu-scroll" aria-label={`${currentPage.section} menu`}>
+              <div className="mobile-menu-heading">
+                <p>{currentPage.eyebrow}</p>
+                <h2>{currentPage.section}</h2>
+                <span>{currentPage.items.length} dishes</span>
+              </div>
+              <div className="mobile-menu-items">
+                {currentPage.items.map((item) => (
+                  <button
+                    className="mobile-menu-item"
+                    type="button"
+                    key={item.name}
+                    aria-label={`View ${item.name}, ${formatKes(item.price)}`}
+                    onClick={() => setSelectedDish(item)}
+                  >
+                    <img src={item.image.src} alt="" loading="lazy" />
+                    <span className="mobile-menu-item-copy">
+                      <span className="mobile-menu-item-title">
+                        {item.name}
+                        {item.note && <small>{item.note}</small>}
+                      </span>
+                      <span className="mobile-menu-item-description">{item.description}</span>
+                      <span className="mobile-menu-item-price">
+                        <strong>{formatKes(item.price)}</strong>
+                        {currencyState === 'ready' && <small>{formatUsdEstimate(item.price)}</small>}
+                      </span>
+                    </span>
+                    <ChevronRight className="mobile-menu-item-arrow" size={17} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </section>
+            <div className="mobile-menu-footer">
+              <p>Suggested prices in KSh · USD estimates are approximate.</p>
+              <button type="button" onClick={openOrder}>
+                <ShoppingBag size={18} aria-hidden="true" />
+                <span>
+                  <strong>Your order</strong>
+                  <small>{cartQuantity ? `${cartQuantity} item${cartQuantity === 1 ? '' : 's'} · ${formatKes(cartTotal)}` : 'Add a dish to get started'}</small>
+                </span>
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+            </div>
           </div>
           <div className="book-guide" aria-label="How to use the menu">
             <span><ChevronLeft size={13} /> Tap left side or swipe right to go back</span>
