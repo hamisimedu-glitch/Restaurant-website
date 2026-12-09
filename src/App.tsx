@@ -698,6 +698,9 @@ function App() {
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two" />
             <div className="cup-shadow" />
+            <span className="cup-steam steam-one" />
+            <span className="cup-steam steam-two" />
+            <span className="cup-steam steam-three" />
             <div className="hero-cup">
               <div className="cup-rim"><span /></div>
               <div className="cup-body" />
