@@ -701,12 +701,7 @@ function App() {
             <span className="cup-steam steam-one" />
             <span className="cup-steam steam-two" />
             <span className="cup-steam steam-three" />
-            <div className="hero-cup">
-              <div className="cup-rim"><span /></div>
-              <div className="cup-body" />
-              <div className="cup-handle" />
-              <div className="cup-saucer" />
-            </div>
+            <img className="hero-coffee-photo" src={photos.coffee.src} alt="" width="1800" height="1350" decoding="async" />
             <span className="ingredient ingredient-one">✦</span>
             <span className="ingredient ingredient-two">·</span>
             <span className="ingredient ingredient-three">✦</span>
