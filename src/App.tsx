@@ -65,6 +65,17 @@ type MenuPage = {
   items: MenuItem[];
 };
 
+type StoredMenuItem = {
+  category: string;
+  category_eyebrow: string;
+  name: string;
+  description: string;
+  price: number;
+  note: string | null;
+  image_url: string;
+  image_alt: string;
+};
+
 type ReservationForm = {
   date: string;
   time: string;
@@ -301,7 +312,9 @@ function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [orderOpen, setOrderOpen] = useState(false);
   const [orderState, setOrderState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [orderErrorMessage, setOrderErrorMessage] = useState('');
   const [orderForm, setOrderForm] = useState<OrderForm>(initialOrderForm);
+  const [restaurantMenuPages, setRestaurantMenuPages] = useState(menuPages);
   const menuTouchStart = useRef<number | null>(null);
 
   useEffect(() => {
@@ -316,6 +329,72 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem('maison-solene-theme', lightMode ? 'light' : 'dark');
   }, [lightMode]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    void supabase.from('menu_items')
+      .select('category, category_eyebrow, name, description, price, note, image_url, image_alt')
+      .eq('available', true)
+      .order('category')
+      .order('sort_order')
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          console.error('Unable to load the restaurant menu', error);
+          return;
+        }
+        if (!data?.length) return;
+
+        const categories = new Map<string, StoredMenuItem[]>();
+        for (const item of data as StoredMenuItem[]) {
+          const items = categories.get(item.category) ?? [];
+          items.push(item);
+          categories.set(item.category, items);
+        }
+        const categoryNames = [...categories.keys()].sort((first, second) => {
+          const firstIndex = menuPages.findIndex((page) => page.section === first);
+          const secondIndex = menuPages.findIndex((page) => page.section === second);
+          if (firstIndex === -1) return secondIndex === -1 ? first.localeCompare(second) : 1;
+          if (secondIndex === -1) return -1;
+          return firstIndex - secondIndex;
+        });
+        setRestaurantMenuPages(categoryNames.map((category) => {
+          const items = categories.get(category) ?? [];
+          const originalPage = menuPages.find((page) => page.section === category);
+          const mappedItems = items.map((item): MenuItem => {
+            const originalItem = originalPage?.items.find((menuItem) => menuItem.name === item.name);
+            const image = originalItem?.image.src === item.image_url
+              ? originalItem.image
+              : {
+                src: item.image_url || originalPage?.photo.src || photos.coastalFish.src,
+                alt: item.image_alt || item.name,
+                credit: 'Maison Solène',
+                creditUrl: 'https://unsplash.com',
+                license: 'Restaurant image',
+                licenseUrl: 'https://unsplash.com',
+              };
+            return {
+              name: item.name,
+              description: item.description,
+              price: item.price,
+              ...(item.note ? { note: item.note } : {}),
+              image,
+            };
+          });
+          return {
+            section: category,
+            eyebrow: items[0]?.category_eyebrow || originalPage?.eyebrow || '',
+            photo: originalPage?.photo ?? mappedItems[0]?.image ?? photos.coastalFish,
+            items: mappedItems,
+          };
+        }));
+        setMenuPage(0);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -402,11 +481,21 @@ function App() {
 
   const openOrder = () => {
     setOrderState('idle');
+    setOrderErrorMessage('');
     setOrderOpen(true);
     setMobileNavOpen(false);
   };
 
   const addToOrder = (dish: MenuItem) => {
+    const alreadyAdded = cart.some((item) => item.name === dish.name);
+    if (!alreadyAdded && cart.length >= 20) {
+      setSelectedDish(null);
+      setMenuOpen(false);
+      setOrderState('error');
+      setOrderErrorMessage('An order can include up to 20 different dishes. Remove an item to add another.');
+      setOrderOpen(true);
+      return;
+    }
     setCart((items) => {
       const existing = items.find((item) => item.name === dish.name);
       if (existing) return items.map((item) => item.name === dish.name ? { ...item, quantity: item.quantity + 1 } : item);
@@ -415,6 +504,7 @@ function App() {
     setSelectedDish(null);
     setMenuOpen(false);
     setOrderState('idle');
+    setOrderErrorMessage('');
     setOrderOpen(true);
   };
 
@@ -429,8 +519,10 @@ function App() {
   const handleOrderSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setOrderState('submitting');
+    setOrderErrorMessage('');
     if (!supabase) {
       setOrderState('error');
+      setOrderErrorMessage('The order service is not configured yet. Please contact the restaurant directly.');
       return;
     }
 
@@ -439,27 +531,31 @@ function App() {
         customer_name: orderForm.name,
         email: orderForm.email,
         phone: orderForm.phone,
-        order_items: cart.map(({ name, quantity }) => ({ name, quantity })),
+        order_items: cart.map(({ name, quantity, price }) => ({ name, quantity, unit_price: price })),
         special_requests: orderForm.requests || null,
       });
       if (error) {
         console.error('Order request failed', error);
         setOrderState('error');
+        setOrderErrorMessage(error.code === '42P01' || error.code === '42501' || error.code === 'PGRST204' || error.code === 'PGRST205'
+          ? 'The order service needs to be configured by the restaurant. Please contact the restaurant directly.'
+          : 'We could not save your order. Please try again or contact the restaurant.');
         return;
       }
       setOrderState('success');
     } catch (error) {
       console.error('Order request failed', error);
       setOrderState('error');
+      setOrderErrorMessage('We could not reach the order service. Please check your connection and try again.');
     }
   };
 
-  const currentPage = menuPages[menuPage];
-  const nextPage = menuPages[(menuPage + 1) % menuPages.length];
+  const currentPage = restaurantMenuPages[menuPage] ?? restaurantMenuPages[0];
+  const nextPage = restaurantMenuPages[(menuPage + 1) % restaurantMenuPages.length] ?? currentPage;
   const cartQuantity = cart.reduce((total, item) => total + item.quantity, 0);
   const cartTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const formatUsdEstimate = (amount: number) => usdPerKes === null ? 'USD estimate unavailable' : `≈ ${usdFormatter.format(amount * usdPerKes)}`;
-  const selectedPage = selectedDish ? menuPages.find((page) => page.items.some((item) => item.name === selectedDish.name)) : null;
+  const selectedPage = selectedDish ? restaurantMenuPages.find((page) => page.items.some((item) => item.name === selectedDish.name)) : null;
   const selectedPhoto = selectedDish?.image ?? null;
   const selectedExperience = selectedDish && selectedPage && selectedPhoto ? {
     photo: selectedPhoto,
@@ -477,7 +573,7 @@ function App() {
     if (turnDirection) return;
     setTurnDirection(direction);
     window.setTimeout(() => {
-      setMenuPage((page) => direction === 'next' ? (page + 1) % menuPages.length : (page - 1 + menuPages.length) % menuPages.length);
+      setMenuPage((page) => direction === 'next' ? (page + 1) % restaurantMenuPages.length : (page - 1 + restaurantMenuPages.length) % restaurantMenuPages.length);
       setTurnDirection(null);
     }, 650);
   };
@@ -700,7 +796,7 @@ function App() {
               <p className="eyebrow gold">Coffee · coolers · soft drinks</p>
               <h3>Something to sip.</h3>
               <p>Fresh Kenyan coffee and chai, madafu, juices and sparkling favourites — all alcohol-free.</p>
-              <button className="button button-outline" type="button" onClick={() => { setMenuPage(menuPages.length - 1); setMenuOpen(true); }}>Explore non-alcoholic drinks <ArrowUpRight size={16} /></button>
+              <button className="button button-outline" type="button" onClick={() => { setMenuPage(Math.max(0, restaurantMenuPages.length - 1)); setMenuOpen(true); }}>Explore non-alcoholic drinks <ArrowUpRight size={16} /></button>
             </div>
             <div className="drinks-preview-gallery">
               {[
@@ -735,7 +831,7 @@ function App() {
           <div className="footer-brand"><div className="footer-mark">MS</div><h2>Maison <i>Solène</i></h2><p>International dining.<br />Beach Road, Nyali, Mombasa.</p></div>
           <div className="footer-address"><p className="footer-label">Find us</p><p>Beach Road<br />Nyali, Mombasa<br /><span>Kenya</span></p><a href="https://www.google.com/maps/search/?api=1&query=Beach+Road+Nyali+Mombasa+Kenya" target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={14} /></a></div>
           <div className="footer-hours"><p className="footer-label">Plan your visit</p><p>Request a table<br /><span>We’ll confirm availability</span></p><button className="footer-reserve-link" type="button" onClick={openReservation}>Make a reservation <ArrowRight size={16} /></button></div>
-          <div className="footer-newsletter"><p className="footer-label">Price guide</p><p className="footer-currency-copy">Menu prices are suggested estimates in Kenyan shillings. USD equivalents are approximate.</p><p className="footer-currency-status" aria-live="polite">{currencyNote}</p><a href="https://www.exchangerate-api.com/docs/free" target="_blank" rel="noreferrer">Rate source: ExchangeRate-API <ArrowUpRight size={14} /></a></div>
+          <div className="footer-newsletter"><p className="footer-label">Price guide</p><p className="footer-currency-copy">Menu prices are suggested estimates in Kenyan shillings. USD equivalents are approximate.</p><p className="footer-currency-status" aria-live="polite">{currencyNote}</p><a href="https://www.exchangerate-api.com/docs/free" target="_blank" rel="noreferrer">Rate source: ExchangeRate-API <ArrowUpRight size={14} /></a><a href="/admin">Staff dashboard <ArrowUpRight size={14} /></a></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Maison Solène</span><span>Made for the long table <span className="footer-dot">●</span></span><button onClick={() => scrollTo('home')}>Back to top <ArrowUp size={14} /></button></div>
       </footer>
@@ -781,7 +877,7 @@ function App() {
           </div>
           <div className={`book-controls ${turnDirection ? 'is-disabled' : ''}`} role="group" aria-label="Menu page controls">
             <button type="button" onClick={previousPage} disabled={Boolean(turnDirection)} aria-label="Previous menu page"><ChevronLeft size={18} /> Previous</button>
-            <span aria-live="polite">{menuPage + 1} / {menuPages.length}</span>
+            <span aria-live="polite">{menuPage + 1} / {restaurantMenuPages.length}</span>
             <button type="button" onClick={advancePage} disabled={Boolean(turnDirection)} aria-label="Next menu page">Next <ChevronRight size={18} /></button>
           </div>
           <p className="menu-currency-note" role="status">{currencyNote} Prices are suggested estimates; please confirm availability when booking.</p>
@@ -802,7 +898,7 @@ function App() {
         <div className="modal-backdrop order-modal" role="dialog" aria-modal="true" aria-label="Your order">
           <button className="modal-close" onClick={() => setOrderOpen(false)} aria-label="Close order"><X size={20} /></button>
           <div className="order-panel">
-            {orderState === 'success' ? <div className="booking-success"><div className="success-icon"><Check size={24} /></div><p className="eyebrow gold">Request received</p><h2>Asante<br /><i>karibu.</i></h2><p>Your order request is with our team. We will confirm availability and final pricing with you at {orderForm.email}.</p><button className="button button-gold" onClick={() => { setOrderOpen(false); setCart([]); setOrderForm(initialOrderForm); setOrderState('idle'); }}>Close <ArrowRight size={16} /></button></div> : <>            <div className="order-heading"><p className="eyebrow gold">Across the menu</p><h2>Your<br /><i>order.</i></h2><p>Choose a few plates to enjoy at your table. We will confirm availability and the final details with you.</p></div>{cart.length === 0 ? <div className="order-empty"><ShoppingBag size={24} /><p>Your order is waiting for its first plate.</p><button className="text-button dark" onClick={() => { setOrderOpen(false); setMenuOpen(true); }}>Explore the menu <ArrowRight size={16} /></button></div> : <><div className="order-lines">{cart.map((item) => <div className="order-line" key={item.name}><div><strong>{item.name}</strong><span>{item.description}</span></div><div className="order-line-actions"><div className="order-line-price"><strong>{formatKes(item.price * item.quantity)}</strong><small>{formatUsdEstimate(item.price * item.quantity)}</small></div><div className="mini-stepper"><button type="button" onClick={() => changeOrderQuantity(item.name, -1)} aria-label={`Remove one ${item.name}`}><Minus size={12} /></button><span>{item.quantity}</span><button type="button" onClick={() => changeOrderQuantity(item.name, 1)} aria-label={`Add one ${item.name}`}><Plus size={12} /></button></div></div></div>)}</div><div className="order-total"><span>Estimated total</span><strong>{formatKes(cartTotal)}<small>{formatUsdEstimate(cartTotal)}</small></strong></div><p className="order-currency-note">{currencyNote} Prices are suggested estimates and are not a payment quote.</p><form className="booking-form order-form" onSubmit={handleOrderSubmit}><label><span>Your name</span><input required type="text" placeholder="First and last name" value={orderForm.name} onChange={(event) => setOrderForm({ ...orderForm, name: event.target.value })} /></label><div className="form-row"><label><span>Email</span><input required type="email" placeholder="you@example.com" value={orderForm.email} onChange={(event) => setOrderForm({ ...orderForm, email: event.target.value })} /></label><label><span>Phone</span><input required type="tel" placeholder="+254 7XX XXX XXX" value={orderForm.phone} onChange={(event) => setOrderForm({ ...orderForm, phone: event.target.value })} /></label></div><label><span>Notes for the kitchen</span><textarea rows={3} placeholder="Dietary notes, timing, or a little something else..." value={orderForm.requests} onChange={(event) => setOrderForm({ ...orderForm, requests: event.target.value })} /></label>{orderState === 'error' && <p className="form-error">We could not send that order request just now. Please try again.</p>}<button className="button button-gold submit-button" disabled={orderState === 'submitting'}>{orderState === 'submitting' ? 'Sending your request...' : 'Request this order'} <ArrowRight size={16} /></button><p className="form-fineprint">This is an order request, not a payment. We will confirm availability and final pricing.</p></form></>}</>}
+            {orderState === 'success' ? <div className="booking-success"><div className="success-icon"><Check size={24} /></div><p className="eyebrow gold">Request received</p><h2>Asante<br /><i>karibu.</i></h2><p>Your order request is with our team. We will confirm availability and final pricing with you at {orderForm.email}.</p><button className="button button-gold" onClick={() => { setOrderOpen(false); setCart([]); setOrderForm(initialOrderForm); setOrderState('idle'); setOrderErrorMessage(''); }}>Close <ArrowRight size={16} /></button></div> : <>            <div className="order-heading"><p className="eyebrow gold">Across the menu</p><h2>Your<br /><i>order.</i></h2><p>Choose a few plates to enjoy at your table. We will confirm availability and the final details with you.</p></div>{cart.length === 0 ? <div className="order-empty"><ShoppingBag size={24} /><p>Your order is waiting for its first plate.</p><button className="text-button dark" onClick={() => { setOrderOpen(false); setMenuOpen(true); }}>Explore the menu <ArrowRight size={16} /></button></div> : <><div className="order-lines">{cart.map((item) => <div className="order-line" key={item.name}><div><strong>{item.name}</strong><span>{item.description}</span></div><div className="order-line-actions"><div className="order-line-price"><strong>{formatKes(item.price * item.quantity)}</strong><small>{formatUsdEstimate(item.price * item.quantity)}</small></div><div className="mini-stepper"><button type="button" onClick={() => changeOrderQuantity(item.name, -1)} aria-label={`Remove one ${item.name}`}><Minus size={12} /></button><span>{item.quantity}</span><button type="button" onClick={() => changeOrderQuantity(item.name, 1)} aria-label={`Add one ${item.name}`}><Plus size={12} /></button></div></div></div>)}</div><div className="order-total"><span>Estimated total</span><strong>{formatKes(cartTotal)}<small>{formatUsdEstimate(cartTotal)}</small></strong></div><p className="order-currency-note">{currencyNote} Prices are suggested estimates and are not a payment quote.</p><form className="booking-form order-form" onSubmit={handleOrderSubmit}><label><span>Your name</span><input required minLength={2} maxLength={120} type="text" placeholder="First and last name" value={orderForm.name} onChange={(event) => setOrderForm({ ...orderForm, name: event.target.value })} /></label><div className="form-row"><label><span>Email</span><input required maxLength={254} type="email" placeholder="you@example.com" value={orderForm.email} onChange={(event) => setOrderForm({ ...orderForm, email: event.target.value })} /></label><label><span>Phone</span><input required minLength={6} maxLength={40} type="tel" placeholder="+254 7XX XXX XXX" value={orderForm.phone} onChange={(event) => setOrderForm({ ...orderForm, phone: event.target.value })} /></label></div><label><span>Notes for the kitchen</span><textarea rows={3} maxLength={1000} placeholder="Dietary notes, timing, or a little something else..." value={orderForm.requests} onChange={(event) => setOrderForm({ ...orderForm, requests: event.target.value })} /></label>{orderState === 'error' && <p className="form-error">{orderErrorMessage}</p>}<button className="button button-gold submit-button" disabled={orderState === 'submitting'}>{orderState === 'submitting' ? 'Sending your request...' : 'Request this order'} <ArrowRight size={16} /></button><p className="form-fineprint">This is an order request, not a payment. We will confirm availability and final pricing.</p></form></>}</>}
           </div>
         </div>
       )}
